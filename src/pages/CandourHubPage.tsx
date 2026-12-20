@@ -1,19 +1,18 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Heart, Wifi, MessageSquare, X,
+  Wifi, MessageSquare, X,
   Bell, Droplet, Receipt, CheckCircle2, Flame, Sparkles, ChevronRight,
   Sun, Moon, Gamepad2
 } from 'lucide-react';
 import { InstagramIcon } from '../components/common/InstagramIcon';
 import { getRestaurantConfig } from '../config/restaurantConfig';
-import type { ManagedMenuItem } from '../data/demoStore';
+import type { ManagedMenuItem } from '../data/restaurantSetup';
 import { submitCloudRequest } from '../lib/restaurantCloud';
 import { EdgeFlowCard } from '../components/common/EdgeFlowCard';
 import { AmbientCaveGlow } from '../components/common/AmbientCaveGlow';
 
 interface CandourHubPageProps {
-  onOpenLoyalty: () => void;
   onOpenReviews: () => void;
   onOpenMenu: () => void;
   onOpenWifi: () => void;
@@ -38,7 +37,6 @@ interface MenuPreviewItem {
 }
 
 export const CandourHubPage: React.FC<CandourHubPageProps> = ({
-  onOpenLoyalty,
   onOpenReviews,
   onOpenMenu,
   onOpenWifi,
@@ -53,12 +51,14 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
   popularMenuItems,
 }) => {
   const restaurantConfig = getRestaurantConfig();
+  const [failedLogo,setFailedLogo] = useState('');
+  const [failedCover,setFailedCover] = useState('');
   const popularSource = popularMenuItems ?? [];
   const popularItems: MenuPreviewItem[] = popularSource.slice(0, 8).map((item) => ({ id: item.id, name: item.name, price: `₹${item.price}`, category: item.category, image: item.imageUrl ?? '', badge: item.isTodaysSpecial ? "Today's Special" : 'Popular' }));
   const [showStaffDrawer, setShowStaffDrawer] = useState<boolean>(false);
   const [staffSuccessMsg, setStaffSuccessMsg] = useState<string | null>(null);
   const [staffRequestError, setStaffRequestError] = useState('');
-  const hasAnyUtility = ['loyalty', 'reviews', 'menu', 'wifi', 'feedback', 'game'].some(isServiceEnabled);
+  const hasAnyUtility = ['reviews', 'menu', 'wifi', 'feedback', 'game'].some(isServiceEnabled);
 
   const handleStaffRequest = async (requestName: string) => {
     setStaffRequestError('');
@@ -79,8 +79,8 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
 
       <main className="w-full">
         {/* 2. Top Header Storefront Photo */}
-        <div className="relative w-full h-56 sm:h-64 overflow-hidden bg-black">
-          {restaurantConfig.coverImageUrl && <img src={restaurantConfig.coverImageUrl} alt={`${restaurantConfig.name} cover`} className="w-full h-full object-cover object-center filter brightness-[0.92] contrast-[1.1]" />}
+        <div className="relative w-full h-56 sm:h-64 overflow-hidden bg-gradient-to-br from-[#533c28] via-[#241b16] to-[#120F0D]">
+          {restaurantConfig.coverImageUrl && failedCover !== restaurantConfig.coverImageUrl && <img src={restaurantConfig.coverImageUrl} onError={() => setFailedCover(restaurantConfig.coverImageUrl)} alt={`${restaurantConfig.name} cover`} className="w-full h-full object-cover object-center filter brightness-[0.92] contrast-[1.1]" />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/30" />
 
           {/* Top-Right Theme Toggle Button (Dark / Light Mode) */}
@@ -113,7 +113,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
               whileHover={{ scale: 1.05 }}
               className="w-24 h-24 rounded-full bg-[#120F0D] p-1 shadow-2xl border-4 border-white overflow-hidden flex items-center justify-center relative group"
             >
-              {restaurantConfig.logoUrl ? <img src={restaurantConfig.logoUrl} alt={`${restaurantConfig.name} logo`} className="h-full w-full rounded-full object-cover" /> : <div className="w-full h-full rounded-full bg-gradient-to-br from-[#8C5138] to-[#4A2E1D] flex items-center justify-center text-[#FFF1D1] font-bold text-center text-xs p-1 border-2 border-[#C6A477]/60 shadow-inner">
+              {restaurantConfig.logoUrl && failedLogo !== restaurantConfig.logoUrl ? <img src={restaurantConfig.logoUrl} onError={() => setFailedLogo(restaurantConfig.logoUrl)} alt={`${restaurantConfig.name} logo`} className="h-full w-full rounded-full object-cover" /> : <div className="w-full h-full rounded-full bg-gradient-to-br from-[#8C5138] to-[#4A2E1D] flex items-center justify-center text-[#FFF1D1] font-bold text-center text-xs p-1 border-2 border-[#C6A477]/60 shadow-inner">
                 <span className="font-display font-extrabold uppercase tracking-tighter leading-tight text-center">
                   {restaurantConfig.name}
                 </span>
@@ -128,7 +128,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
               <h1 className={`text-2xl font-extrabold tracking-tight ${isDarkMode ? 'text-[#EFE4CF]' : 'text-[#1C1C1E]'}`}>
                 {restaurantConfig.name}
               </h1>
-              <span className="px-2 py-0.5 rounded-full bg-[#8C5138]/15 text-[#C6A477] text-[10px] font-extrabold">Verified NFC Table</span>
+              <span className="px-2 py-0.5 rounded-full bg-[#8C5138]/15 text-[#C6A477] text-[10px] font-extrabold">{accessToken ? 'Table '+tableNumber : 'Guest preview'}</span>
             </div>
             <p className={`text-sm font-medium mt-0.5 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
               {restaurantConfig.tagline}
@@ -146,28 +146,6 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
           </div>
 
           <div className="space-y-2.5">
-            {/* Card 1: Start Earning Rewards */}
-            {isServiceEnabled('loyalty') && <motion.button
-              whileTap={{ scale: 0.96 }}
-              onClick={onOpenLoyalty}
-              className={`w-full p-3.5 rounded-2xl border shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex items-center justify-between text-left group transition-all mobile-glass-sheen ${
-                isDarkMode ? 'bg-[#1C1815] border-[#382E27] text-[#EFE4CF]' : 'bg-white border-gray-200/80 text-[#1C1C1E]'
-              }`}
-            >
-              <div className="flex items-center space-x-3.5">
-                <div className="w-10 h-10 rounded-full bg-[#FFEFF2] flex items-center justify-center text-[#FF2D55] shrink-0 shadow-sm">
-                  <Heart className="w-5 h-5 fill-[#FF2D55]" />
-                </div>
-                <div>
-                  <span className={`font-bold text-base block leading-snug ${isDarkMode ? 'text-[#EFE4CF]' : 'text-[#1C1C1E]'}`}>
-                    Start earning rewards
-                  </span>
-                  <span className="text-xs text-gray-400 font-medium">Collect 9 stamps for a free dining item</span>
-                </div>
-              </div>
-              <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
-            </motion.button>}
-
             {/* Card 2: Leave a Google Review */}
             {isServiceEnabled('reviews') && restaurantConfig.googleReviewUrl && <motion.button
               whileTap={{ scale: 0.96 }}

@@ -1,0 +1,126 @@
+[
+  {
+    "version": "20261027145721",
+    "name": "expire_guest_requests_after_five_minutes"
+  },
+  {
+    "version": "20261027153604",
+    "name": "menu_content_and_access"
+  },
+  {
+    "version": "20261027153932",
+    "name": "menu_footer_content"
+  },
+  {
+    "version": "20261027154159",
+    "name": "live_table_status"
+  },
+  {
+    "version": "20261027154302",
+    "name": "table_link_status_realtime"
+  },
+  {
+    "version": "20261027154420",
+    "name": "rls_policy_consolidation"
+  },
+  {
+    "version": "20261027174324",
+    "name": "security_hardening"
+  },
+  {
+    "version": "20261027174723",
+    "name": "scoped_asset_listing"
+  },
+  {
+    "version": "20261027174852",
+    "name": "least_privilege_table_grants"
+  },
+  {
+    "version": "20261027175024",
+    "name": "lock_private_rate_limit_and_memberships"
+  },
+  {
+    "version": "20261027175103",
+    "name": "allow_tenant_scoped_table_publishing"
+  },
+  {
+    "version": "20261027175357",
+    "name": "bound_restaurant_content"
+  },
+  {
+    "version": "20261031151241",
+    "name": "secure_table_guest_access"
+  },
+  {
+    "version": "20261031151348",
+    "name": "restrict_public_table_columns"
+  },
+  {
+    "version": "20261031152727",
+    "name": "fix_secure_table_admin_access"
+  },
+  {
+    "version": "20261031153549",
+    "name": "run_secure_workflows_as_owner"
+  },
+  {
+    "version": "20261031160917",
+    "name": "fix_admin_publish_authorization"
+  },
+  {
+    "version": "20261031161340",
+    "name": "make_restaurant_publish_atomic"
+  },
+  {
+    "version": "20261031162133",
+    "name": "fix_table_limit_upsert"
+  },
+  {
+    "version": "20261031162317",
+    "name": "remove_false_table_count_guard"
+  },
+  {
+    "version": "20261104134333",
+    "name": "limit_guest_requests_per_table"
+  },
+  {
+    "version": "20261104134356",
+    "name": "make_guest_request_cooldown_rolling"
+  },
+  {
+    "version": "20261104134820",
+    "name": "restore_guest_event_rate_limit"
+  },
+  {
+    "version": "20261104135234",
+    "name": "fix_guest_request_rate_limit_variable_ambiguity"
+  },
+  {
+    "version": "20261104135723",
+    "name": "enforce_two_minute_table_request_cooldown"
+  },
+  {
+    "version": "20261104140623",
+    "name": "restore_guest_request_rate_limit_before_recent_changes"
+  },
+  {
+    "version": "20261104141454",
+    "name": "restore_guest_request_trigger_ambiguity_fix"
+  },
+  {
+    "version": "20261219183257",
+    "name": "trianox_shared_platform"
+  },
+  {
+    "version": "20261220034741",
+    "name": "operator_account_consistency"
+  },
+  {
+    "version": "20261220095627",
+    "name": "platform_policy_cleanup"
+  },
+  {
+    "version": "20261220095946",
+    "name": "fix_operator_admin_assignment"
+  }
+]

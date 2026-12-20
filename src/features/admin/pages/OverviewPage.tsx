@@ -1,10 +1,11 @@
+import { getPageRestaurantSlug } from '../../../lib/restaurantCloud';
 import React from 'react';
 import { ArrowRight, Bell, BookOpen, CheckCircle2, Clock3, MessageSquareText, Utensils, Wifi } from 'lucide-react';
-import type { DemoSetup, GuestFeedback, GuestRequest } from '../../../data/demoStore';
+import type { RestaurantSetup, GuestFeedback, GuestRequest } from '../../../data/restaurantSetup';
 import type { AdminSection } from '../components/AdminLayout';
 
 interface OverviewPageProps {
-  setup: DemoSetup;
+  setup: RestaurantSetup;
   requests: GuestRequest[];
   feedback: GuestFeedback[];
   onNavigate: (section: AdminSection) => void;
@@ -25,14 +26,14 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setup, requests, fee
     <div className="space-y-6">
       <section className="flex flex-col justify-between gap-4 rounded-2xl bg-[#211A15] p-5 text-white sm:flex-row sm:items-center sm:p-7">
         <div><div className="text-xs font-bold uppercase tracking-[0.16em] text-[#D9B77F]">Welcome back</div><h2 className="mt-2 text-2xl font-bold">{setup.restaurant.name} is ready for service</h2><p className="mt-1 max-w-xl text-sm text-[#D4C7B9]">Manage your menu, table links, and guest experience from one place.</p></div>
-        <a href="/?preview=1" target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C6A477] px-4 text-sm font-bold text-[#211A15] hover:bg-[#D8BA8F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"><BookOpen size={16} />Open guest preview</a>
+        <a href={'/?restaurant='+encodeURIComponent(getPageRestaurantSlug())+'&preview=1'} target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C6A477] px-4 text-sm font-bold text-[#211A15] hover:bg-[#D8BA8F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"><BookOpen size={16} />Open guest preview</a>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Restaurant overview">
         <MiniStat label="Menu items" value={setup.menuItems.length} detail={`${setup.menuItems.filter((item) => item.isAvailable).length} currently available`} icon={Utensils} tone="bg-orange-50 text-orange-700" />
         <MiniStat label="Active table links" value={setup.tables.filter((table) => table.isActive).length} detail="Ready for NFC or QR tags" icon={Wifi} tone="bg-blue-50 text-blue-700" />
         <MiniStat label="Open service requests" value={openRequests} detail="Requests expire after five minutes" icon={Bell} tone="bg-amber-50 text-amber-700" />
-        <MiniStat label="Feedback to review" value={newFeedback} detail={`${feedback.length} feedback entries in this demo`} icon={MessageSquareText} tone="bg-violet-50 text-violet-700" />
+        <MiniStat label="Feedback to review" value={newFeedback} detail={`${feedback.length} feedback entries received`} icon={MessageSquareText} tone="bg-violet-50 text-violet-700" />
       </section>
 
       <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">

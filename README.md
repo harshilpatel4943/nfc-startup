@@ -1,43 +1,40 @@
-# NFC Restaurant Menu
-
-Customer-facing restaurant pages and a protected restaurant admin workspace. Restaurant profile, menu, table links, drafts, guest requests, and feedback are stored in Supabase.
+# Restaurant guest and manager app
+React + TypeScript + Vite. Restaurant profiles, menus, drafts, table links, requests, and feedback use Supabase.
 
 ## Run locally
+1. Run npm ci.
+2. Copy .env.example to .env.local and fill in the connected Supabase URL and publishable key.
+3. Run npm run dev.
 
-1. Copy `.env.example` to `.env.local` and set the Supabase project URL, publishable key, and restaurant slug.
-2. Install dependencies with `npm ci`.
-3. Start the dev server with `npm run dev`.
+Guest preview: http://localhost:5174/?restaurant=the-cave
+Restaurant admin: http://localhost:5174/admin?restaurant=the-cave
+Account setup/recovery: http://localhost:5174/auth
 
-The customer page opens at `/`. Add `?table=1` (or another active table number) for an NFC or QR link. The admin workspace is at `/admin`.
+The restaurant query selects a venue. VITE_RESTAURANT_SLUG is the fallback slug, currently the-cave. Copy actual table links from Tables & NFC: each includes restaurant, table, and a private per-table token. A preview URL without that token cannot send guest requests or feedback.
 
-## Deploy to Vercel
+## Daily workflow
+An operator creates the restaurant and assigns its manager from the separate Trianox app. The manager signs in, creates menu categories and dishes, adds tables within the allowance, and publishes. Saving a draft does not change the public menu. Guest service switches also take effect on publication.
 
-- Set the build command to `npm run build` and the output directory to `dist`.
-- Add `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_RESTAURANT_SLUG` in Vercel's project environment variables for each deployment environment.
-- The publishable key is intended for browser use. Never put a Supabase secret or service-role key in a `VITE_` variable.
-- The Supabase Edge Function `upload-restaurant-image` is used for authenticated image uploads. Set its `ALLOWED_ORIGINS` secret to the exact Vercel production origin and any preview origin you use (comma-separated origins, including `https://`).
-- The app expects the restaurant slug `the-cave` unless `VITE_RESTAURANT_SLUG` is set.
+The same copied URL works in an NFC tag and a printed QR code. Pausing or retiring a table takes effect after publishing. Retiring a table permanently invalidates its current link; recreating that table number produces a new token.
 
-## Supabase setup
+Requests appear in the guest inbox and expire after five minutes. Feedback remains until explicitly removed; managers can mark it reviewed. Realtime updates have a polling fallback.
 
-- SQL migrations in `supabase/migrations/` are the schema source of truth. They are already applied to the connected pilot project; apply them in order when setting up another project.
-- `supabase/the-cave-menu.sql` and `supabase/pilot-operations.sql` are setup scripts for manual SQL Editor setup. Avoid running these on a project that already has the migrations applied.
-- `supabase/grant-restaurant-admin.sql` assigns an existing Auth user to a restaurant. Replace the example email before running it.
-- Restaurant images are stored in the public `restaurant-assets` bucket. Uploads require an authenticated restaurant admin and are limited to JPEG, PNG, or WebP files up to 5 MB.
-- Published table links include a per-table access token. Regenerate/copy links from the admin Tables & NFC page after applying the secure table access migration; old `?table=` links can still show the menu but cannot submit table service requests.
+## Verification
+npx tsc --noEmit
+npm run build
 
-## Project layout
+See docs/PLATFORM-INTEGRATION.md for test evidence and backend setup. The SQL test in supabase/tests/platform-integration.sql uses transaction-local fixtures and ends with ROLLBACK.
 
-- `src/pages/` contains customer pages.
-- `src/features/admin/` contains the restaurant admin workspace.
-- `src/components/` contains shared UI and guest interactions.
-- `src/data/` contains default/demo content and shared data types.
-- `src/lib/` contains Supabase client and restaurant cloud operations.
-- `supabase/migrations/` contains ordered database changes.
-- `supabase/functions/` contains the image upload Edge Function.
+## Structure
+- src/pages: guest pages
+- src/features/admin: restaurant manager workspace
+- src/data/restaurantSetup.ts: shared setup types and empty initial state
+- src/lib/restaurantCloud.ts: Supabase integration
+- supabase/functions: operator API and image uploads
+- supabase/migrations: schema changes
+- docs: integration evidence and live migration manifest
 
-## Commands
-
-- `npm run dev` starts the local development server.
-- `npm run build` type-checks and builds the frontend into `dist/`.
-- `npm run preview` previews the production build locally.
+## Deployment
+Both apps are being tested locally against the existing Supabase project. No frontend deployment was performed.
+The included Vercel rewrites support /admin and /auth. Configure production environment variables, Auth redirect URLs, and the Edge Function origin allowlists before deploying. Uploads use the restaurant-assets bucket and accept JPEG, PNG, or WebP up to 5 MB.
+Do not run the old pilot seed scripts against the connected database. The existing project has historical migrations whose remote timestamps differ from older local files; review docs/live-migration-history.json and reconcile history before using db push or recreating the database.

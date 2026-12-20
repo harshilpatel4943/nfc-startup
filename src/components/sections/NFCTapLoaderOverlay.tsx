@@ -1,3 +1,4 @@
+import { getRestaurantConfig } from '../../config/restaurantConfig';
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,6 +8,7 @@ interface NFCTapLoaderOverlayProps {
 }
 
 export const NFCTapLoaderOverlay: React.FC<NFCTapLoaderOverlayProps> = ({ onComplete }) => {
+  const restaurant = getRestaurantConfig();
   const [stage, setStage] = useState<'welcome' | 'cave' | 'fade_to_website'>('welcome');
 
   useEffect(() => {
@@ -16,7 +18,7 @@ export const NFCTapLoaderOverlay: React.FC<NFCTapLoaderOverlayProps> = ({ onComp
 
     // Preload cover image in background so website is instant upon reveal
     const img = new Image();
-    img.src = '/assets/barlow-cover.jpg';
+    if (restaurant.coverImageUrl) img.src = restaurant.coverImageUrl;
 
     // Stage 1 (Welcome) -> Stage 2 (Cave logo): at 1200ms
     const t1 = setTimeout(() => {
@@ -69,7 +71,7 @@ export const NFCTapLoaderOverlay: React.FC<NFCTapLoaderOverlayProps> = ({ onComp
                 WELCOME
               </h1>
               <p className="text-xs font-mono text-gray-400 tracking-[0.3em] uppercase mt-2">
-                NFC Table Tag Detected
+                Your restaurant, at your fingertips
               </p>
             </motion.div>
           )}
@@ -88,17 +90,17 @@ export const NFCTapLoaderOverlay: React.FC<NFCTapLoaderOverlayProps> = ({ onComp
               <div className="w-28 h-28 rounded-full bg-[#120F0D] p-1 border-2 border-[#C6A477]/80 shadow-[0_0_50px_rgba(198,164,119,0.3)] flex items-center justify-center mb-5 shrink-0">
                 <div className="w-full h-full rounded-full bg-gradient-to-br from-[#8C5138] to-[#4A2E1D] flex items-center justify-center text-[#FFF1D1] font-bold text-center">
                   <span className="font-display font-extrabold uppercase tracking-tight text-base leading-tight">
-                    THE<br />CAVE
+                    {restaurant.name}
                   </span>
                 </div>
               </div>
 
               {/* Title & Subtitle */}
               <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.2em] text-[#EFE4CF] uppercase">
-                THE CAVE
+                {restaurant.name}
               </h1>
               <p className="text-xs font-sans tracking-[0.28em] text-[#C6A477] uppercase font-bold mt-2">
-                Regional Indian Cuisine
+                {restaurant.tagline}
               </p>
             </motion.div>
           )}

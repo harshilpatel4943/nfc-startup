@@ -6,7 +6,9 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    host: true, // Listens on 0.0.0.0 (Network access for mobile devices on same Wi-Fi)
-    port: 5173,
+    host: '127.0.0.1',
+    port: 5174,
+    strictPort: true,
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/*.local.txt'] },
   },
 })

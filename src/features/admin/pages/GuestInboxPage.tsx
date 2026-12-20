@@ -1,6 +1,6 @@
 import React from 'react';
 import { Bell, Check, MessageSquareText } from 'lucide-react';
-import type { GuestFeedback, GuestRequest } from '../../../data/demoStore';
+import type { GuestFeedback, GuestRequest } from '../../../data/restaurantSetup';
 
 interface GuestInboxPageProps {
   requests: GuestRequest[];

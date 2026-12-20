@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Bell, BellRing, BookOpen, Check, CheckCircle2, ChevronDown, CircleHelp, ClipboardList, LayoutDashboard, Moon, Settings2, Store, Sun, Utensils, Wifi } from 'lucide-react';
 import { getPageRestaurantSlug } from '../../../lib/restaurantCloud';
-import type { GuestRequest } from '../../../data/demoStore';
+import type { GuestRequest } from '../../../data/restaurantSetup';
 
 export type AdminSection = 'overview' | 'menu' | 'tables' | 'services' | 'inbox' | 'settings';
 

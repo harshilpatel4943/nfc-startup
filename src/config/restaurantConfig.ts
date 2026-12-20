@@ -29,6 +29,7 @@ let cloudRestaurantConfig: RestaurantConfig | null = null;
 
 export function setCloudRestaurantConfig(config: RestaurantConfig | null): void {
   cloudRestaurantConfig = config;
+  if (config && typeof document !== 'undefined') document.title = config.name + (config.tagline ? ' — '+config.tagline : ' — Guest menu');
 }
 
 export function getRestaurantConfig(): RestaurantConfig {
@@ -36,13 +37,13 @@ export function getRestaurantConfig(): RestaurantConfig {
 }
 
 export const restaurantConfig: RestaurantConfig = {
-  name: "THE CAVE",
-  tagline: "REGIONAL INDIAN CUISINE",
-  descriptor: "A journey through India's regional flavours",
-  menuTitle: 'THE CAVE MENU',
-  menuSubtitle: 'Authentic regional flavours crafted in ancient subterranean warmth',
+  name: "",
+  tagline: "",
+  descriptor: "",
+  menuTitle: 'MENU',
+  menuSubtitle: '',
   menuFooterNote: 'All prices are in Indian Rupees (₹). Taxes applicable as per government guidelines.',
-  heroDescription: "An immersive dining sanctuary where prehistoric art, cave architecture, organic firelight, and rich regional Indian cuisine converge.",
+  heroDescription: "",
   phone: '',
   whatsapp: '',
   address: '',

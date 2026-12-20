@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-20T10:00:26.380Z",
+  "passed": [
+    "Verified owner can load the real restaurant list",
+    "Creating a restaurant twice with one request ID makes one account",
+    "Assigned restaurant manager sees the allowance before first publish",
+    "Manager publication appears in the anonymous guest menu",
+    "Anonymous guest sends a request and feedback through the secure link",
+    "Restaurant manager receives guest request and feedback",
+    "Lowering allowance below existing tables is rejected",
+    "Operator allowance updates reach the manager",
+    "Payment retries return the same receipt",
+    "Suspension blocks guest submissions and hides the public restaurant",
+    "Revocation immediately blocks manager publication and table-link access",
+    "Restoring an existing manager restores only the assigned restaurant"
+  ]
+}

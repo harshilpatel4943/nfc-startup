@@ -15,7 +15,8 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
   const [foodRating, setFoodRating] = useState<number>(5);
   const [ambienceRating, setAmbienceRating] = useState<number>(5);
   const [serviceRating, setServiceRating] = useState<number>(5);
-  const visitAgain = 'YES';
+  const visitAgain = '';
+  const [submitting,setSubmitting] = useState(false);
   const [message, setMessage] = useState<string>('');
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState('');
@@ -37,21 +38,24 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitError('');
-    try { await submitCloudFeedback(tableNumber, { overall, foodRating, ambienceRating, serviceRating, visitAgain, message }); setSubmitted(true); }
-    catch (error) { setSubmitError(error instanceof Error ? error.message : 'Feedback could not be sent. Please try again.'); return; }
+    if(submitting) return;
+    setSubmitting(true); setSubmitError('');
+    try { await submitCloudFeedback(tableNumber, { overall, foodRating, ambienceRating, serviceRating, visitAgain, message }); setSubmitted(true); setSubmitting(false); }
+    catch (error) { setSubmitting(false); setSubmitError(error instanceof Error ? error.message : 'Feedback could not be sent. Please try again.'); return; }
     setTimeout(() => {
       setSubmitted(false);
       onClose();
     }, 2500);
   };
 
-  const renderStars = (rating: number, setRating: (r: number) => void) => (
+  const renderStars = (rating: number, setRating: (r: number) => void, label: string) => (
     <div className="flex space-x-1">
       {[1, 2, 3, 4, 5].map((star) => (
         <button
           key={star}
           type="button"
+          aria-label={label+': '+star+' out of 5'}
+          aria-pressed={rating===star}
           onClick={() => setRating(star)}
           className="p-1 focus:outline-none transition-transform active:scale-125"
         >
@@ -91,7 +95,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
                 <CheckCircle className="w-14 h-14 text-[#C6A477] mx-auto mb-3 animate-bounce" />
                 <h3 className="font-serif text-2xl font-bold text-[#FFF1D1]">Thank You!</h3>
                 <p className="text-sm text-[#EFE4CF]/80 mt-2">
-                  Your feedback helps us refine the Cave experience.
+                  Your feedback helps the restaurant improve your next visit.
                 </p>
               </div>
             ) : (
@@ -130,15 +134,15 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
                 <div className="space-y-3 bg-[#5A3926]/10 p-3.5 rounded-xl border border-[#C6A477]/20 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[#EFE4CF]">Food & Beverage Quality</span>
-                    {renderStars(foodRating, setFoodRating)}
+                    {renderStars(foodRating, setFoodRating, 'Food quality')}
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[#EFE4CF]">Atmosphere & Ambience</span>
-                    {renderStars(ambienceRating, setAmbienceRating)}
+                    {renderStars(ambienceRating, setAmbienceRating, 'Ambience')}
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[#EFE4CF]">Staff Service Speed</span>
-                    {renderStars(serviceRating, setServiceRating)}
+                    {renderStars(serviceRating, setServiceRating, 'Staff service')}
                   </div>
                 </div>
 
@@ -147,7 +151,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
                   <label className="block text-xs font-bold text-[#C6A477] mb-1">
                     Comments or Suggestions (Optional)
                   </label>
-                  <textarea
+                  <textarea aria-label="Comments or suggestions"
                     maxLength={1000}
                     rows={3}
                     value={message}
@@ -158,7 +162,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
                 </div>
 
                 <button
-                  type="submit"
+                  type="submit" disabled={submitting}
                   className="w-full py-3 rounded-xl bg-gradient-to-r from-[#8C5138] to-[#C6A477] text-white font-extrabold text-xs shadow-lg hover:brightness-110 active:scale-98 transition-all"
                 >
                   Submit Anonymous Feedback

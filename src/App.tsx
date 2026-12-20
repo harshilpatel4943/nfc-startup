@@ -1,3 +1,4 @@
+import { PasswordSetup } from './PasswordSetup';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { CandourHubPage } from './pages/CandourHubPage';
 import { MenuPage } from './pages/MenuPage';
@@ -6,12 +7,11 @@ import { ConnectPage } from './pages/ConnectPage';
 import { WifiModal } from './components/sections/WifiModal';
 import { FeedbackModal } from './components/sections/FeedbackModal';
 import { CallStaffModal } from './components/sections/CallStaffModal';
-import { LoyaltyModal } from './components/sections/LoyaltyModal';
 import { SnakeModal } from './components/sections/SnakeModal';
 import { NFCTapLoaderOverlay } from './components/sections/NFCTapLoaderOverlay';
 import { getRestaurantConfig, setCloudRestaurantConfig } from './config/restaurantConfig';
-import { createDefaultSetup } from './data/demoStore';
-import type { ManagedMenuItem } from './data/demoStore';
+import { createDefaultSetup } from './data/restaurantSetup';
+import type { ManagedMenuItem } from './data/restaurantSetup';
 import { getPageRestaurantSlug, getRestaurantId, isPublicTableActive, loadPublicPopularItems, loadPublicRestaurantConfig, loadPublicServices } from './lib/restaurantCloud';
 import { supabase } from './lib/supabase';
 
@@ -19,10 +19,13 @@ const AdminApp = lazy(() => import('./features/admin/AdminApp').then((module) =>
 
 function CustomerExperience() {
   const [publishedSetup, setPublishedSetup] = useState(createDefaultSetup);
+  const [cloudReady, setCloudReady] = useState(false);
+  const [cloudError, setCloudError] = useState('');
   const [popularMenuItems, setPopularMenuItems] = useState<ManagedMenuItem[]>([]);
   const restaurantConfig = getRestaurantConfig();
   const enabledServices = Array.isArray(publishedSetup.services) ? publishedSetup.services : createDefaultSetup().services;
   const isServiceEnabled = (id: string) => {
+    if (['staff','feedback'].includes(id) && !new URLSearchParams(window.location.search).get('token')) return false;
     const enabled = enabledServices.find((service) => service.id === id)?.isEnabled ?? true;
     if (!enabled) return false;
     if (id === 'reviews') return Boolean(restaurantConfig.googleReviewUrl);
@@ -43,19 +46,19 @@ function CustomerExperience() {
   const [isWifiOpen, setIsWifiOpen] = useState<boolean>(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState<boolean>(false);
   const [isStaffOpen, setIsStaffOpen] = useState<boolean>(false);
-  const [isLoyaltyOpen, setIsLoyaltyOpen] = useState<boolean>(false);
   const [isSnakeOpen, setIsSnakeOpen] = useState<boolean>(false);
 
   useEffect(() => {
     let current = true;
     void Promise.all([loadPublicRestaurantConfig(), loadPublicServices(), loadPublicPopularItems()]).then(([config, services, popular]) => {
       if (!current) return;
-      if (config) setCloudRestaurantConfig(config);
+      if (!config) { setCloudError('This restaurant is unavailable or has not been published yet.'); setCloudReady(true); return; }
+      setCloudRestaurantConfig(config); setCloudError(''); setCloudReady(true);
       if (services) setPublishedSetup((setup) => ({ ...setup, services }));
       setPopularMenuItems(popular);
       // Trigger a render so components reading getRestaurantConfig() receive the cloud profile.
       setPublishedSetup((setup) => ({ ...setup }));
-    }).catch((error: unknown) => console.error('Could not load restaurant setup:', error));
+    }).catch(() => { if(current) { setCloudError('The restaurant could not load. Please refresh and try again.'); setCloudReady(true); } });
     return () => { current = false; };
   }, []);
 
@@ -74,7 +77,8 @@ function CustomerExperience() {
       refreshTimer = window.setTimeout(() => {
         void Promise.all([loadPublicRestaurantConfig(), loadPublicServices(), loadPublicPopularItems()]).then(([config, services, popular]) => {
           if (!current) return;
-          if (config) setCloudRestaurantConfig(config);
+          if (!config) { setCloudError('This restaurant is unavailable or has not been published yet.'); setCloudReady(true); return; }
+      setCloudRestaurantConfig(config); setCloudError(''); setCloudReady(true);
           if (services) setPublishedSetup((setup) => ({ ...setup, services }));
           setPopularMenuItems(popular);
           setPublishedSetup((setup) => ({ ...setup }));
@@ -90,8 +94,10 @@ function CustomerExperience() {
         .on('postgres_changes', { event: '*', schema: 'public', table: 'restaurant_tables', filter: `restaurant_id=eq.${restaurantId}` }, refreshTableStatus)
         .subscribe();
     }).catch((error: unknown) => console.error('Could not subscribe to restaurant updates:', error));
+    const fallback = window.setInterval(() => { refreshPublishedContent(); refreshTableStatus(); }, 15000);
     return () => {
       current = false;
+      window.clearInterval(fallback);
       if (refreshTimer) window.clearTimeout(refreshTimer);
       if (channel) void client.removeChannel(channel);
     };
@@ -100,7 +106,7 @@ function CustomerExperience() {
   useEffect(() => {
     let current = true;
     void isPublicTableActive(tableNumber).then((active) => { if (current) setTableIsActive(active); })
-      .catch((error: unknown) => { console.error('Could not check table link status:', error); if (current) setTableIsActive(true); });
+      .catch((error: unknown) => { console.error('Could not check table link status:', error); if (current) setTableIsActive(false); });
     return () => { current = false; };
   }, [tableNumber]);
 
@@ -122,6 +128,8 @@ function CustomerExperience() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  if (!cloudReady) return <main className="flex min-h-screen items-center justify-center bg-[#10130f] text-white"><p role="status">Loading restaurant…</p></main>;
+  if (cloudError) return <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#10130f] p-6 text-center text-white"><h1 className="text-xl">Restaurant unavailable</h1><p role="alert">{cloudError}</p><button className="rounded-lg border p-3" onClick={() => window.location.reload()}>Retry</button></main>;
   return (
     <div className={`min-h-screen font-sans antialiased flex flex-col items-center justify-start transition-colors duration-300 ${
       isDarkMode ? 'bg-[#0A0807] text-[#EFE4CF]' : 'bg-[#E5E5EA] text-[#1C1C1E]'
@@ -159,7 +167,6 @@ function CustomerExperience() {
           ) : (
             /* Main NFC Table Hub View */
             <CandourHubPage
-              onOpenLoyalty={() => setIsLoyaltyOpen(true)}
               onOpenReviews={handleOpenReviews}
               onOpenMenu={() => handleTabChange('menu')}
               onOpenWifi={() => setIsWifiOpen(true)}
@@ -195,10 +202,6 @@ function CustomerExperience() {
           accessToken={tableAccessToken}
         />}
 
-        {tableIsActive && isServiceEnabled('loyalty') && <LoyaltyModal
-          isOpen={isLoyaltyOpen}
-          onClose={() => setIsLoyaltyOpen(false)}
-        />}
 
         {tableIsActive && isServiceEnabled('game') && <SnakeModal
           isOpen={isSnakeOpen}
@@ -210,6 +213,7 @@ function CustomerExperience() {
 }
 
 export function App() {
+  if (window.location.pathname === '/auth') return <PasswordSetup />;
   return window.location.pathname.startsWith('/admin')
     ? <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-[#F6F5F2] text-sm font-medium text-[#756C62]">Opening restaurant workspace…</div>}><AdminApp /></Suspense>
     : <CustomerExperience />;

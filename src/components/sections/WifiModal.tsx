@@ -65,7 +65,7 @@ export const WifiModal: React.FC<WifiModalProps> = ({ isOpen, onClose }) => {
                 COMPLIMENTARY HIGH-SPEED INTERNET
               </span>
               <h2 className="font-serif text-xl font-bold text-[#FFF1D1] mt-1">
-                CONNECT TO THE CAVE
+                CONNECT TO {restaurantConfig.name}
               </h2>
             </div>
 

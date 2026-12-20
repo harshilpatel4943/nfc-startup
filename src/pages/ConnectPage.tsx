@@ -55,7 +55,7 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({
 
         <div className="text-center mb-4">
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-wider text-[#EFE4CF]">
-            CONNECT TO THE CAVE
+            CONNECT TO {restaurantConfig.name}
           </h1>
           <p className="font-serif italic text-xs text-[#FFF1D1]/80 mt-1">
             "In-restaurant guest utilities, contact & reviews"
@@ -155,7 +155,7 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({
             ))}
           </div>
           <h2 className="font-serif text-lg font-bold text-[#FFF1D1]">
-            Loved your time at The Cave?
+            Loved your time at {restaurantConfig.name}?
           </h2>
           <p className="text-[11px] font-sans text-[#EFE4CF]/75 max-w-xs mx-auto leading-relaxed">
             Your review helps food enthusiasts discover authentic regional Indian dining.

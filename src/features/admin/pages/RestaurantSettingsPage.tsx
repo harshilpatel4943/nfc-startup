@@ -1,9 +1,9 @@
 import React from 'react';
 import type { RestaurantConfig } from '../../../config/restaurantConfig';
-import type { DemoSetup } from '../../../data/demoStore';
+import type { RestaurantSetup } from '../../../data/restaurantSetup';
 import { uploadRestaurantImage } from '../../../lib/restaurantCloud';
 
-interface RestaurantSettingsPageProps { setup: DemoSetup; onChange: (setup: DemoSetup) => void }
+interface RestaurantSettingsPageProps { setup: RestaurantSetup; onChange: (setup: RestaurantSetup) => void }
 
 export const RestaurantSettingsPage: React.FC<RestaurantSettingsPageProps> = ({ setup, onChange }) => {
   const setField = <K extends keyof RestaurantConfig>(key: K, value: RestaurantConfig[K]) => onChange({ ...setup, restaurant: { ...setup.restaurant, [key]: value } });

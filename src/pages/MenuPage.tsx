@@ -94,7 +94,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
           .maybeSingle();
 
         if (restaurantError) throw restaurantError;
-        if (!restaurant) throw new Error('The Cave menu has not been published yet.');
+        if (!restaurant) throw new Error('This restaurant menu has not been published yet.');
 
         const [categoriesResult, itemsResult] = await Promise.all([
           client

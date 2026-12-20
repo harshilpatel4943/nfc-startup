@@ -1,4 +1,4 @@
-import { createDefaultSetup, type DemoSetup, type GuestFeedback, type GuestRequest } from '../data/demoStore';
+import { createDefaultSetup, type RestaurantSetup, type GuestFeedback, type GuestRequest } from '../data/restaurantSetup';
 import type { RestaurantConfig } from '../config/restaurantConfig';
 import { supabase } from './supabase';
 
@@ -15,7 +15,7 @@ export function createClientId(): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-function normalizeServices(value: unknown, fallback: DemoSetup['services']): DemoSetup['services'] {
+function normalizeServices(value: unknown, fallback: RestaurantSetup['services']): RestaurantSetup['services'] {
   if (Array.isArray(value)) {
     const byId = new Map(value.filter((item): item is { id: string; isEnabled?: boolean } => Boolean(item) && typeof item === 'object' && typeof (item as { id?: unknown }).id === 'string').map((item) => [item.id, item]));
     return fallback.map((service) => ({ ...service, ...(byId.get(service.id) ?? {}), isEnabled: typeof byId.get(service.id)?.isEnabled === 'boolean' ? byId.get(service.id)!.isEnabled! : service.isEnabled }));
@@ -73,16 +73,10 @@ export async function submitCloudRequest(tableNumber: number, type: string, acce
 
 export async function submitCloudFeedback(tableNumber: number, entry: Omit<GuestFeedback, 'id' | 'createdAt' | 'status'>): Promise<void> {
   if (!supabase) throw new Error('The restaurant service is not configured.');
-  const restaurantId = await getRestaurantId(getPageRestaurantSlug());
-  const { error } = await supabase.from('guest_feedback').insert({
-    restaurant_id: restaurantId,
-    table_number: tableNumber,
-    overall: entry.overall,
-    food_rating: entry.foodRating,
-    ambience_rating: entry.ambienceRating,
-    service_rating: entry.serviceRating,
-    visit_again: entry.visitAgain,
-    message: entry.message,
+  const accessToken = new URLSearchParams(window.location.search).get('token');
+  if (!accessToken) throw new Error('Scan your table QR or NFC link to leave feedback.');
+  const { error } = await supabase.rpc('submit_guest_feedback', {
+    p_slug: getPageRestaurantSlug(), p_table_number: tableNumber, p_access_token: accessToken, p_entry: entry,
   });
   if (error) throw new Error('Feedback could not be sent. Please try again in a moment.');
 }
@@ -108,7 +102,7 @@ export async function deleteCloudRequest(id: string): Promise<void> {
   if (error) throw new Error('Could not remove this request. Check your connection and try again.');
 }
 
-export async function loadPublicServices(slug = getPageRestaurantSlug()): Promise<DemoSetup['services'] | null> {
+export async function loadPublicServices(slug = getPageRestaurantSlug()): Promise<RestaurantSetup['services'] | null> {
   if (!supabase) return null;
   const { data, error } = await supabase.from('restaurants').select('services').eq('slug', slug).eq('is_published', true).maybeSingle();
   if (error) throw new Error('Could not load guest services. Please refresh and try again.');
@@ -116,16 +110,14 @@ export async function loadPublicServices(slug = getPageRestaurantSlug()): Promis
 }
 
 export async function isPublicTableActive(tableNumber: number, slug = getPageRestaurantSlug()): Promise<boolean> {
-  if (!supabase) return true;
-  const restaurantId = await getRestaurantId(slug);
-  const { data, error } = await supabase.from('restaurant_tables').select('is_active')
-    .eq('restaurant_id', restaurantId).eq('table_number', tableNumber).maybeSingle();
-  if (error) throw new Error('Could not check table availability. Please refresh and try again.');
-  // The public RLS policy only exposes active rows, so an absent row is offline.
-  return data?.is_active === true;
+  if (!supabase) throw new Error('Restaurant service unavailable.');
+  if (!new URLSearchParams(window.location.search).has('table')) return true;
+  const { data, error } = await supabase.rpc('public_table_status', { p_slug: slug, p_table_number: tableNumber });
+  if (error) throw new Error('Could not check table availability.');
+  return data === true;
 }
 
-export async function loadPublicPopularItems(slug = getPageRestaurantSlug()): Promise<DemoSetup['menuItems']> {
+export async function loadPublicPopularItems(slug = getPageRestaurantSlug()): Promise<RestaurantSetup['menuItems']> {
   if (!supabase) return [];
   const { data: restaurant, error: restaurantError } = await supabase.from('restaurants').select('id').eq('slug', slug).eq('is_published', true).maybeSingle();
   if (restaurantError) throw new Error('The customer page could not load. Please try again.');
@@ -180,11 +172,12 @@ function restaurantToConfig(data: Record<string, any>): RestaurantConfig {
   };
 }
 
-export async function loadCloudAdminSetup(base: DemoSetup): Promise<{ setup: DemoSetup; publishedSetup: DemoSetup }> {
+export async function loadCloudAdminSetup(base: RestaurantSetup): Promise<{ setup: RestaurantSetup; publishedSetup: RestaurantSetup }> {
   if (!supabase) throw new Error('The restaurant service is not configured.');
   const [restaurantResult] = await Promise.all([supabase.from('restaurants').select('*').eq('slug', getPageRestaurantSlug()).single()]);
   if (restaurantResult.error) throw new Error('Could not load this restaurant workspace. Check the restaurant link and try again.');
   const restaurant = restaurantResult.data;
+  if (restaurant.account_status !== 'active') throw new Error('This restaurant account is paused. Contact Trianox.');
   const { data: membership, error: membershipError } = await supabase.from('restaurant_admins').select('restaurant_id').eq('restaurant_id', restaurant.id).maybeSingle();
   if (membershipError) throw new Error('Could not verify restaurant access. Please sign in again.');
   if (!membership) throw new Error(`Your account does not have admin access to ${restaurant.name}. Ask the site administrator to grant access.`);
@@ -198,8 +191,9 @@ export async function loadCloudAdminSetup(base: DemoSetup): Promise<{ setup: Dem
   if (tablesResult.error || categoriesResult.error || itemsResult.error) throw new Error('Could not load restaurant content. Please refresh and try again.');
   const categoriesById = new Map((categoriesResult.data ?? []).map((category) => [category.id, category]));
   const config = restaurantToConfig(restaurant);
-  const publishedSetup: DemoSetup = {
+  const publishedSetup: RestaurantSetup = {
     ...base,
+    tableLimit: restaurant.table_limit,
     restaurant: { ...base.restaurant, ...(config ?? {}), wifiNetwork: restaurant.wifi_network ?? '', wifiPassword: restaurant.wifi_password ?? '', openingHours: restaurant.opening_hours ?? base.restaurant.openingHours },
     tables: (tablesResult.data ?? []).map((table) => ({ id: table.id, number: table.table_number, isActive: table.is_active, accessToken: table.access_token })),
     menuCategories: (categoriesResult.data ?? []).filter((category) => category.is_active).map((category) => ({ id: category.category_key, name: category.name, subtitle: category.subtitle ?? '', imageUrl: category.image_url ?? '' })),
@@ -209,10 +203,11 @@ export async function loadCloudAdminSetup(base: DemoSetup): Promise<{ setup: Dem
     }),
     services: normalizeServices(restaurant.services, base.services),
   };
-  const draft = draftResult.data?.draft as Partial<DemoSetup> | null;
+  const draft = draftResult.data?.draft as Partial<RestaurantSetup> | null;
   const setup = draft ? {
     ...publishedSetup,
     ...draft,
+    tableLimit: restaurant.table_limit,
     tables: Array.isArray(draft.tables) ? draft.tables.map((table) => {
       const publishedTable = publishedSetup.tables.find((entry) => entry.number === table.number);
       return {
@@ -232,41 +227,19 @@ export async function loadCloudAdminSetup(base: DemoSetup): Promise<{ setup: Dem
   return { setup, publishedSetup };
 }
 
-export async function saveCloudDraft(setup: DemoSetup): Promise<void> {
+export async function saveCloudDraft(setup: RestaurantSetup): Promise<void> {
   if (!supabase) throw new Error('The restaurant service is not configured.');
   const id = await getRestaurantId(getPageRestaurantSlug());
   const { error } = await supabase.from('restaurant_drafts').upsert({ restaurant_id: id, draft: setup, updated_at: new Date().toISOString() });
   if (error) throw new Error('Could not save this draft. Please try again.');
 }
 
-export async function publishCloudSetup(setup: DemoSetup): Promise<string> {
+export async function publishCloudSetup(setup: RestaurantSetup): Promise<string> {
   if (!supabase) throw new Error('The restaurant service is not configured.');
-  const id = await getRestaurantId(getPageRestaurantSlug());
   const { data, error } = await supabase.rpc('publish_restaurant_setup', { p_slug: getPageRestaurantSlug(), p_setup: setup });
   if (error) {
     console.error('Publishing restaurant changes failed:', { code: error.code, message: error.message, details: error.details });
     throw new Error(error.message || 'Could not publish these changes. Check the form and your access, then try again.');
-  }
-  const keepPaths = new Set([
-    setup.restaurant.logoUrl, setup.restaurant.coverImageUrl,
-    ...setup.menuCategories.map((category) => category.imageUrl),
-    ...setup.menuItems.map((item) => item.imageUrl),
-  ].filter((url): url is string => !!url).flatMap((url) => {
-    try {
-      const pathname = new URL(url).pathname;
-      const marker = pathname.indexOf('/storage/v1/object/public/restaurant-assets/');
-      const path = marker >= 0 ? decodeURIComponent(pathname.slice(marker + '/storage/v1/object/public/restaurant-assets/'.length)) : '';
-      return path.startsWith(`${id}/`) ? [path] : [];
-    } catch { return []; }
-  }));
-  const { data: assets, error: listError } = await supabase.storage.from('restaurant-assets').list(id, { limit: 1000 });
-  const obsoletePaths = listError ? [] : (assets ?? [])
-    .filter((asset) => asset.id && !keepPaths.has(`${id}/${asset.name}`))
-    .map((asset) => `${id}/${asset.name}`);
-  if (listError) console.warn('Published successfully; unused restaurant images could not be checked:', listError.message);
-  if (obsoletePaths.length) {
-    const { error: cleanupError } = await supabase.storage.from('restaurant-assets').remove(obsoletePaths);
-    if (cleanupError) console.warn('Published successfully; some replaced images could not be cleaned up:', cleanupError.message);
   }
   return typeof data === 'string' ? data : new Date().toISOString();
 }

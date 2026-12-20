@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, ChevronDown, CirclePlus, Pencil, Search, Trash2, X } from 'lucide-react';
 import type { MenuCategory, MenuItem } from '../../../data/menuData';
-import type { DemoSetup, ManagedMenuItem } from '../../../data/demoStore';
+import type { RestaurantSetup, ManagedMenuItem } from '../../../data/restaurantSetup';
 import { createClientId, uploadRestaurantImage } from '../../../lib/restaurantCloud';
 
-interface MenuManagerPageProps { setup: DemoSetup; onChange: (setup: DemoSetup) => void }
+interface MenuManagerPageProps { setup: RestaurantSetup; onChange: (setup: RestaurantSetup) => void }
 type MenuFormValue = Omit<ManagedMenuItem, 'imageUrl'> & {
   imageUrl: string;
   imageFile?: File;
