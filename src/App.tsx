@@ -1,4 +1,5 @@
 import { PasswordSetup } from './PasswordSetup';
+import { authCallback } from './lib/authCallback';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { CandourHubPage } from './pages/CandourHubPage';
 import { MenuPage } from './pages/MenuPage';
@@ -25,7 +26,7 @@ function CustomerExperience() {
   const restaurantConfig = getRestaurantConfig();
   const enabledServices = Array.isArray(publishedSetup.services) ? publishedSetup.services : createDefaultSetup().services;
   const isServiceEnabled = (id: string) => {
-    if (['staff','feedback'].includes(id) && !new URLSearchParams(window.location.search).get('token')) return false;
+    if (id === 'staff' && !new URLSearchParams(window.location.search).get('token')) return false;
     const enabled = enabledServices.find((service) => service.id === id)?.isEnabled ?? true;
     if (!enabled) return false;
     if (id === 'reviews') return Boolean(restaurantConfig.googleReviewUrl);
@@ -193,6 +194,7 @@ function CustomerExperience() {
           isOpen={isFeedbackOpen}
           onClose={() => setIsFeedbackOpen(false)}
           tableNumber={tableNumber}
+          canSubmit={Boolean(tableAccessToken)}
         />}
 
         {tableIsActive && isServiceEnabled('staff') && <CallStaffModal
@@ -213,7 +215,7 @@ function CustomerExperience() {
 }
 
 export function App() {
-  if (window.location.pathname === '/auth') return <PasswordSetup />;
+  if (window.location.pathname.replace(/\/$/, '') === '/auth' || authCallback.isCallback) return <PasswordSetup />;
   return window.location.pathname.startsWith('/admin')
     ? <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-[#F6F5F2] text-sm font-medium text-[#756C62]">Opening restaurant workspace…</div>}><AdminApp /></Suspense>
     : <CustomerExperience />;

@@ -55,6 +55,6 @@ export const GuestServicesPage: React.FC<GuestServicesPageProps> = ({ setup, onC
         </article>;
       })}
     </div>
-    <section className="rounded-2xl border border-[#EADCC9] bg-[#FBF6EF] p-5"><h3 className="font-bold text-[#44372A]">How this works</h3><p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#725C42]">Choose the services your team offers, then publish. Table requests and private feedback appear in your guest inbox.</p></section>
+    <section className="rounded-2xl border border-[#EADCC9] bg-[#FBF6EF] p-5"><h3 className="font-bold text-[#44372A]">How this works</h3><p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#725C42]">Choose the services your team offers, then publish. Guests submit requests and private feedback from an active table QR or NFC link. Use Preview in Tables & NFC to try the full table experience.</p></section>
   </div>;
 };

@@ -52,3 +52,13 @@ Use http://localhost:5173/#/admin for Trianox and http://localhost:5174/admin?re
 Use one hostname consistently while testing: browser sessions are separate between localhost and 127.0.0.1.
 
 The temporary owner password note was moved outside both website folders to C:/Users/harsh/AppData/Local/Temp/trianox-owner-access-20261220.local.txt. It is not part of the frontend or source repository. Both local dev servers were restarted with their patched Vite versions.
+
+## Password recovery and feedback follow-up — 21 December 2026
+
+- Both apps capture Auth callback state before the SDK clears URL fragments. Recovery/invite callbacks and errors at the site root now open password setup instead of the guest/marketing page. Explicit expired-link errors never reuse an existing signed-in session to show the password form.
+- The recovery screen offers a fresh reset email. Restaurant resets keep the requesting origin and restaurant slug; operator resets keep the operator origin. Duplicate reset requests are guarded, and email/network failures are shown.
+- Feedback was enabled in both the Cave draft and published service settings. The missing button came from hiding feedback for URLs without a table token. The enabled card now appears in the guest preview; it explains that submission requires scanning a table QR/NFC link. Active table links still open the full feedback form, with the existing server validation unchanged.
+- Fixed the sidebar customer link to preserve the current restaurant, and clarified how to test table services in the manager workspace.
+- Validation: `node --test tests/auth-callback.test.mjs` passed all 10 cases; restaurant TypeScript checking and both production builds passed. Browser checks passed for preview feedback visibility, scan guidance, the active table feedback form, both expired-link recovery screens, and rejecting an expired callback even with an existing restaurant session.
+- Sent one fresh reset email from the local restaurant sign-in. Supabase Auth logs show the callback `http://localhost:5174/auth?restaurant=the-cave` with a 303 redirect. Recipient confirmation and saving a new password are still pending; no password was changed during this test.
+- These frontend fixes are local. The existing Vercel deployment has not been updated. Supabase Site URL and redirect allowlist were not changed.

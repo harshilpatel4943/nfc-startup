@@ -8,6 +8,7 @@ import { GuestInboxPage } from './pages/GuestInboxPage';
 import { RestaurantSettingsPage } from './pages/RestaurantSettingsPage';
 import { createDefaultSetup, type RestaurantSetup, type GuestFeedback, type GuestRequest } from '../../data/restaurantSetup';
 import { supabase } from '../../lib/supabase';
+import { passwordResetRedirect } from '../../lib/authCallback';
 import { deleteCloudRequest, getPageRestaurantSlug, getRestaurantId, loadCloudAdminSetup, loadCloudInbox, publishCloudSetup, saveCloudDraft, updateCloudFeedback } from '../../lib/restaurantCloud';
 import { Moon, Sun } from 'lucide-react';
 
@@ -40,6 +41,7 @@ export const AdminApp: React.FC = () => {
   const [cloudLoading, setCloudLoading] = useState(false);
   const [workspaceReady, setWorkspaceReady] = useState(false);
   const [authNotice, setAuthNotice] = useState('');
+  const [resetSending, setResetSending] = useState(false);
   const [cloudError, setCloudError] = useState('');
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [requestAlert, setRequestAlert] = useState<GuestRequest | null>(null);
@@ -159,11 +161,16 @@ export const AdminApp: React.FC = () => {
   const updateFeedback = (id: string, status: GuestFeedback['status']) => { setFeedback((rows) => rows.map((row) => row.id === id ? { ...row, status } : row)); void updateCloudFeedback(id, status).catch(() => setCloudError('Could not update feedback status. Please try again.')); };
 
   const forgotPassword = async () => {
+    if (resetSending || authNotice) return;
     if (!email.trim() || !supabase) { setCloudError('Enter your admin email first.'); return; }
-    const redirectTo = window.location.origin + '/auth?restaurant=' + encodeURIComponent(getPageRestaurantSlug());
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo });
-    if (error) setCloudError('Could not send the reset email. Please try again later.');
-    else { setCloudError(''); setAuthNotice('If an account exists, a password reset link has been sent.'); }
+    setResetSending(true); setCloudError('');
+    try {
+      const redirectTo = passwordResetRedirect(window.location.origin, getPageRestaurantSlug());
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+      if (error) throw error;
+      setAuthNotice('If an account exists, a password reset link has been sent. Open only the newest reset email.');
+    } catch { setCloudError('Could not send the reset email. Please wait a moment and try again.'); }
+    finally { setResetSending(false); }
   };
   const signIn = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -178,7 +185,7 @@ export const AdminApp: React.FC = () => {
   if (!authReady || cloudLoading) return <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#F6F5F2] p-6 text-center text-sm text-[#51483F]"><span className="h-8 w-8 animate-spin rounded-full border-2 border-[#D8C7B6] border-t-[#8C5138]" /><p>{!authReady ? 'Connecting to the restaurant service…' : 'Loading restaurant workspace…'}</p>{cloudError && <p role="alert" className="max-w-lg text-red-700">{cloudError}</p>}</div>;
   const themeToggle = <button type="button" onClick={() => setTheme((value) => value === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#DCD3C8] bg-white px-3 text-sm font-semibold text-[#30271F] shadow-sm hover:bg-[#F8F6F2]"><span aria-hidden="true">{theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}</span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</button>;
   if (!supabase) return <div data-admin-theme={theme} className="admin-theme min-h-screen bg-[#F6F5F2] p-4 text-[#211D19]"><div className="mx-auto flex max-w-lg justify-end pt-4">{themeToggle}</div><div className="mx-auto mt-8 max-w-lg rounded-2xl border bg-white p-6"><h1 className="text-xl font-bold">Online service unavailable</h1><p className="mt-2 text-sm text-[#51483F]">The restaurant service is not configured for this site. Contact your site administrator.</p></div></div>;
-  if (!userId) return <div data-admin-theme={theme} className="admin-theme min-h-screen bg-[#F6F5F2] p-4 text-[#211D19]"><div className="mx-auto flex w-full max-w-sm justify-end pt-4">{themeToggle}</div><div className="flex min-h-[calc(100vh-4rem)] items-center justify-center"><form onSubmit={(event) => void signIn(event)} className="w-full max-w-sm space-y-4 rounded-2xl border border-[#E8E2D9] bg-white p-6 shadow-sm"><div><h1 className="text-xl font-bold">Restaurant admin sign in</h1><p className="mt-1 text-sm text-[#51483F]">Sign in to manage {getPageRestaurantSlug()}.</p></div><label className="block text-sm font-semibold text-[#30271F]">Email<input required type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} className="mt-1.5 min-h-11 w-full rounded-xl border border-[#BDB2A6] bg-white px-3 text-base font-normal text-[#211D19] placeholder:text-[#71675D] outline-none focus:border-[#8C5138] focus:ring-2 focus:ring-[#8C5138]/20" /></label><label className="block text-sm font-semibold text-[#30271F]">Password<input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1.5 min-h-11 w-full rounded-xl border border-[#BDB2A6] bg-white px-3 text-base font-normal text-[#211D19] placeholder:text-[#71675D] outline-none focus:border-[#8C5138] focus:ring-2 focus:ring-[#8C5138]/20" /></label>{cloudError && <p role="alert" className="text-sm text-red-700">{cloudError}</p>}<button className="min-h-11 w-full rounded-xl bg-[#8C5138] font-bold text-white">Sign in</button><button type="button" className="min-h-11 text-sm underline" onClick={() => void forgotPassword()}>Forgot password?</button>{authNotice && <p role="status" className="text-sm">{authNotice}</p>}<p className="text-xs leading-relaxed text-[#51483F]">Use the email invited by Trianox.</p></form></div></div>;
+  if (!userId) return <div data-admin-theme={theme} className="admin-theme min-h-screen bg-[#F6F5F2] p-4 text-[#211D19]"><div className="mx-auto flex w-full max-w-sm justify-end pt-4">{themeToggle}</div><div className="flex min-h-[calc(100vh-4rem)] items-center justify-center"><form onSubmit={(event) => void signIn(event)} className="w-full max-w-sm space-y-4 rounded-2xl border border-[#E8E2D9] bg-white p-6 shadow-sm"><div><h1 className="text-xl font-bold">Restaurant admin sign in</h1><p className="mt-1 text-sm text-[#51483F]">Sign in to manage {getPageRestaurantSlug()}.</p></div><label className="block text-sm font-semibold text-[#30271F]">Email<input required type="email" autoComplete="username" value={email} onChange={(event) => { setEmail(event.target.value); setAuthNotice(''); }} className="mt-1.5 min-h-11 w-full rounded-xl border border-[#BDB2A6] bg-white px-3 text-base font-normal text-[#211D19] placeholder:text-[#71675D] outline-none focus:border-[#8C5138] focus:ring-2 focus:ring-[#8C5138]/20" /></label><label className="block text-sm font-semibold text-[#30271F]">Password<input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1.5 min-h-11 w-full rounded-xl border border-[#BDB2A6] bg-white px-3 text-base font-normal text-[#211D19] placeholder:text-[#71675D] outline-none focus:border-[#8C5138] focus:ring-2 focus:ring-[#8C5138]/20" /></label>{cloudError && <p role="alert" className="text-sm text-red-700">{cloudError}</p>}<button className="min-h-11 w-full rounded-xl bg-[#8C5138] font-bold text-white">Sign in</button><button type="button" disabled={resetSending || Boolean(authNotice)} className="min-h-11 text-sm underline disabled:opacity-60" onClick={() => void forgotPassword()}>{resetSending ? 'Sending…' : authNotice ? 'Reset link sent' : 'Forgot password?'}</button>{authNotice && <p role="status" className="text-sm">{authNotice}</p>}<p className="text-xs leading-relaxed text-[#51483F]">Use the email invited by Trianox.</p></form></div></div>;
 
   if (!workspaceReady) return <div data-admin-theme={theme} className="admin-theme flex min-h-screen flex-col items-center justify-center gap-4 p-6"><h1 className="text-xl font-bold">Restaurant access unavailable</h1><p role="alert">{cloudError || 'This account has no access to this restaurant.'}</p><button className="rounded-lg border p-3" onClick={() => void supabase?.auth.signOut({ scope: 'local' })}>Sign out</button></div>;
   const content = () => {

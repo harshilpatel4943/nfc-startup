@@ -8,9 +8,10 @@ interface FeedbackModalProps {
   isOpen: boolean;
   onClose: () => void;
   tableNumber: number;
+  canSubmit: boolean;
 }
 
-export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, tableNumber }) => {
+export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, tableNumber, canSubmit }) => {
   const [overall, setOverall] = useState<string>('🤩');
   const [foodRating, setFoodRating] = useState<number>(5);
   const [ambienceRating, setAmbienceRating] = useState<number>(5);
@@ -38,7 +39,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if(submitting) return;
+    if(submitting || !canSubmit) return;
     setSubmitting(true); setSubmitError('');
     try { await submitCloudFeedback(tableNumber, { overall, foodRating, ambienceRating, serviceRating, visitAgain, message }); setSubmitted(true); setSubmitting(false); }
     catch (error) { setSubmitting(false); setSubmitError(error instanceof Error ? error.message : 'Feedback could not be sent. Please try again.'); return; }
@@ -90,7 +91,15 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
               <X className="w-5 h-5" />
             </button>
 
-            {submitted ? (
+            {!canSubmit ? (
+              <div className="py-8 text-center">
+                <MessageSquare className="mx-auto mb-4 h-10 w-10 text-[#C6A477]" />
+                <h2 className="font-serif text-2xl font-bold text-[#FFF1D1]">Share your feedback</h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#EFE4CF]/80">Scan the QR code or tap the NFC tag on your table to leave feedback for the restaurant.</p>
+                <p className="mt-3 text-xs text-[#C6A477]">You’re viewing the guest preview. Feedback opens from an active table link.</p>
+                <button type="button" onClick={onClose} className="mt-6 min-h-11 rounded-xl bg-[#8C5138] px-5 text-sm font-semibold text-white">Got it</button>
+              </div>
+            ) : submitted ? (
               <div className="py-8 text-center animate-fadeIn">
                 <CheckCircle className="w-14 h-14 text-[#C6A477] mx-auto mb-3 animate-bounce" />
                 <h3 className="font-serif text-2xl font-bold text-[#FFF1D1]">Thank You!</h3>

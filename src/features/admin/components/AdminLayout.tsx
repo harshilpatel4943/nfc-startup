@@ -62,7 +62,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ section, onSectionChan
             <div className="mb-2 flex items-center gap-2 text-xs font-semibold"><span className="h-2 w-2 rounded-full bg-emerald-400" />Cloud workspace</div>
             <p className="text-[11px] leading-relaxed text-[#BDB3A7]">Drafts and published content are synced for this restaurant.</p>
           </div>
-          <a href="/" className="flex min-h-11 items-center justify-between rounded-xl px-3 text-sm text-[#D2C8BB] hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9B77F]">
+          <a href={`/?restaurant=${encodeURIComponent(getPageRestaurantSlug())}`} className="flex min-h-11 items-center justify-between rounded-xl px-3 text-sm text-[#D2C8BB] hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9B77F]">
             <span className="flex items-center gap-3"><ArrowUpRight size={17} />View customer page</span><BookOpen size={15} className="text-[#9F9588]" />
           </a>
         </div>
