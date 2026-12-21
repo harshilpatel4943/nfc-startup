@@ -9,10 +9,10 @@ interface EdgeFlowCardProps {
 
 export const EdgeFlowCard: React.FC<EdgeFlowCardProps> = ({ onClick, isDarkMode = true }) => {
   const config = {
-    colorA: '#C6A477',
-    colorB: '#8C5138',
-    bgColor: isDarkMode ? '#1C1815' : '#FFF9F2',
-    textColor: isDarkMode ? '#EFE4CF' : '#1C1C1E',
+    colorA: isDarkMode ? 'var(--brand-accent)' : 'var(--brand-accent-light)',
+    colorB: 'var(--brand-primary)',
+    bgColor: isDarkMode ? 'var(--brand-raised)' : 'var(--brand-light-surface)',
+    textColor: isDarkMode ? 'var(--brand-text)' : '#1C1C1E',
     radius: 16,
     borderWidth: 1.5,
     speed: 3.2,
@@ -112,15 +112,15 @@ export const EdgeFlowCard: React.FC<EdgeFlowCardProps> = ({ onClick, isDarkMode 
 
       <div className="edge-flow-inner-content">
         <div className="flex items-center space-x-3.5">
-          <div className="w-10 h-10 rounded-full bg-[#8C5138]/20 flex items-center justify-center text-[#FF9500] shrink-0 shadow-sm border border-[#C6A477]/30">
-            <BookOpen className="w-5 h-5 text-[#C6A477]" />
+          <div className="w-10 h-10 rounded-full bg-[var(--brand-primary)]/20 flex items-center justify-center text-[#FF9500] shrink-0 shadow-sm border border-[var(--brand-accent)]/30">
+            <BookOpen className="w-5 h-5" style={{ color: config.colorA }} />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-base leading-snug" style={{ color: config.textColor }}>
                 View Menu
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-gradient-to-r from-[#8C5138] to-[#C6A477] text-white shadow-sm">
+              <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-[var(--brand-primary)] text-white shadow-sm">
                 Interactive
               </span>
             </div>
@@ -129,7 +129,7 @@ export const EdgeFlowCard: React.FC<EdgeFlowCardProps> = ({ onClick, isDarkMode 
             </span>
           </div>
         </div>
-        <ChevronRight className="w-5 h-5 text-[#C6A477] transition-all group-hover:translate-x-0.5" />
+        <ChevronRight className="w-5 h-5 transition-all group-hover:translate-x-0.5" style={{ color: config.colorA }} />
       </div>
     </motion.button>
   );

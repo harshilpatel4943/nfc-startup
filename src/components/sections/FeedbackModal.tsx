@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { createPortal } from 'react-dom';
+import { createRestaurantPortal } from '../common/RestaurantPortal';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Star, CheckCircle, MessageSquare } from 'lucide-react';
 import { submitCloudFeedback } from '../../lib/restaurantCloud';
@@ -62,7 +62,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
         >
           <Star
             className={`w-5 h-5 ${
-              star <= rating ? 'fill-[#C6A477] text-[#C6A477]' : 'text-[#5A3926]'
+              star <= rating ? 'fill-[var(--brand-accent)] text-[var(--brand-accent)]' : 'text-[var(--brand-paper-ink)]'
             }`}
           />
         </button>
@@ -72,7 +72,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
 
   if (typeof document === 'undefined') return null;
 
-  return createPortal(
+  return createRestaurantPortal(
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[9999] h-[100dvh] w-full bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] overflow-hidden">
@@ -81,11 +81,11 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative w-full max-w-sm bg-[#171411] border border-[#C6A477]/50 rounded-3xl p-5 sm:p-6 shadow-2xl text-[#EFE4CF] max-h-[85dvh] overflow-y-auto shrink-0 mx-auto"
+            className="relative w-full max-w-sm bg-[var(--brand-surface)] border border-[var(--brand-accent)]/50 rounded-3xl p-5 sm:p-6 shadow-2xl text-[var(--brand-text)] max-h-[85dvh] overflow-y-auto shrink-0 mx-auto"
           >
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 p-2 rounded-full bg-[#5A3926]/30 text-[#C6A477] hover:text-[#FFF1D1] active:scale-95 transition-all"
+              className="absolute top-4 right-4 p-2 rounded-full bg-[var(--brand-paper-ink)]/30 text-[var(--brand-accent)] hover:text-[var(--brand-highlight)] active:scale-95 transition-all"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
@@ -93,17 +93,17 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
 
             {!canSubmit ? (
               <div className="py-8 text-center">
-                <MessageSquare className="mx-auto mb-4 h-10 w-10 text-[#C6A477]" />
-                <h2 className="font-serif text-2xl font-bold text-[#FFF1D1]">Share your feedback</h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#EFE4CF]/80">Scan the QR code or tap the NFC tag on your table to leave feedback for the restaurant.</p>
-                <p className="mt-3 text-xs text-[#C6A477]">You’re viewing the guest preview. Feedback opens from an active table link.</p>
-                <button type="button" onClick={onClose} className="mt-6 min-h-11 rounded-xl bg-[#8C5138] px-5 text-sm font-semibold text-white">Got it</button>
+                <MessageSquare className="mx-auto mb-4 h-10 w-10 text-[var(--brand-accent)]" />
+                <h2 className="font-serif text-2xl font-bold text-[var(--brand-highlight)]">Share your feedback</h2>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--brand-text)]/80">Scan the QR code or tap the NFC tag on your table to leave feedback for the restaurant.</p>
+                <p className="mt-3 text-xs text-[var(--brand-accent)]">You’re viewing the guest preview. Feedback opens from an active table link.</p>
+                <button type="button" onClick={onClose} className="mt-6 min-h-11 rounded-xl bg-[var(--brand-primary)] px-5 text-sm font-semibold text-white">Got it</button>
               </div>
             ) : submitted ? (
               <div className="py-8 text-center animate-fadeIn">
-                <CheckCircle className="w-14 h-14 text-[#C6A477] mx-auto mb-3 animate-bounce" />
-                <h3 className="font-serif text-2xl font-bold text-[#FFF1D1]">Thank You!</h3>
-                <p className="text-sm text-[#EFE4CF]/80 mt-2">
+                <CheckCircle className="w-14 h-14 text-[var(--brand-accent)] mx-auto mb-3 animate-bounce" />
+                <h3 className="font-serif text-2xl font-bold text-[var(--brand-highlight)]">Thank You!</h3>
+                <p className="text-sm text-[var(--brand-text)]/80 mt-2">
                   Your feedback helps the restaurant improve your next visit.
                 </p>
               </div>
@@ -114,24 +114,24 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-sans tracking-[0.25em] text-[#C6A477] uppercase font-bold">
+                    <span className="text-[10px] font-sans tracking-[0.25em] text-[var(--brand-accent)] uppercase font-bold">
                       100% ANONYMOUS GUEST FEEDBACK
                     </span>
-                    <h2 className="font-serif text-xl font-bold text-[#FFF1D1]">
+                    <h2 className="font-serif text-xl font-bold text-[var(--brand-highlight)]">
                       TELL US ABOUT YOUR VISIT
                     </h2>
                   </div>
                 </div>
 
                 {/* Mood Selector */}
-                <div className="bg-[#5A3926]/20 p-3 rounded-xl border border-[#C6A477]/30 flex justify-around">
+                <div className="bg-[var(--brand-paper-ink)]/20 p-3 rounded-xl border border-[var(--brand-accent)]/30 flex justify-around">
                   {['🤩', '😊', '😐', '🙁'].map((emoji) => (
                     <button
                       key={emoji}
                       type="button"
                       onClick={() => setOverall(emoji)}
                       className={`text-2xl p-2 rounded-lg transition-transform ${
-                        overall === emoji ? 'bg-[#5A3926]/60 scale-125 shadow-md' : 'opacity-60 hover:opacity-100'
+                        overall === emoji ? 'bg-[var(--brand-paper-ink)]/60 scale-125 shadow-md' : 'opacity-60 hover:opacity-100'
                       }`}
                     >
                       {emoji}
@@ -140,24 +140,24 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
                 </div>
 
                 {/* Rating Rows */}
-                <div className="space-y-3 bg-[#5A3926]/10 p-3.5 rounded-xl border border-[#C6A477]/20 text-xs">
+                <div className="space-y-3 bg-[var(--brand-paper-ink)]/10 p-3.5 rounded-xl border border-[var(--brand-accent)]/20 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#EFE4CF]">Food & Beverage Quality</span>
+                    <span className="font-bold text-[var(--brand-text)]">Food & Beverage Quality</span>
                     {renderStars(foodRating, setFoodRating, 'Food quality')}
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#EFE4CF]">Atmosphere & Ambience</span>
+                    <span className="font-bold text-[var(--brand-text)]">Atmosphere & Ambience</span>
                     {renderStars(ambienceRating, setAmbienceRating, 'Ambience')}
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#EFE4CF]">Staff Service Speed</span>
+                    <span className="font-bold text-[var(--brand-text)]">Staff Service Speed</span>
                     {renderStars(serviceRating, setServiceRating, 'Staff service')}
                   </div>
                 </div>
 
                 {/* Message Field */}
                 <div>
-                  <label className="block text-xs font-bold text-[#C6A477] mb-1">
+                  <label className="block text-xs font-bold text-[var(--brand-accent)] mb-1">
                     Comments or Suggestions (Optional)
                   </label>
                   <textarea aria-label="Comments or suggestions"
@@ -166,13 +166,13 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share any special compliments or details for management..."
-                    className="w-full bg-[#5A3926]/20 border border-[#C6A477]/30 rounded-xl p-3 text-xs text-[#FFF1D1] placeholder-[#EFE4CF]/40 focus:outline-none focus:border-[#C6A477]"
+                    className="w-full bg-[var(--brand-paper-ink)]/20 border border-[var(--brand-accent)]/30 rounded-xl p-3 text-xs text-[var(--brand-highlight)] placeholder-[var(--brand-text)]/40 focus:outline-none focus:border-[var(--brand-accent)]"
                   />
                 </div>
 
                 <button
                   type="submit" disabled={submitting}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#8C5138] to-[#C6A477] text-white font-extrabold text-xs shadow-lg hover:brightness-110 active:scale-98 transition-all"
+                  className="w-full py-3 rounded-xl bg-[var(--brand-primary)] text-white font-extrabold text-xs shadow-lg hover:brightness-110 active:scale-98 transition-all"
                 >
                   Submit Anonymous Feedback
                 </button>
@@ -182,7 +182,6 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose, t
           </motion.div>
         </div>
       )}
-    </AnimatePresence>,
-    document.body
+    </AnimatePresence>
   );
 };

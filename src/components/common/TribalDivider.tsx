@@ -9,15 +9,15 @@ interface TribalDividerProps {
 export const TribalDivider: React.FC<TribalDividerProps> = ({ 
   variant = 'chevron', 
   className = '',
-  color = '#C6A477' 
+  color = 'var(--brand-accent)'
 }) => {
   if (variant === 'hunter') {
     return (
       <div className={`flex items-center justify-center space-x-3 my-6 opacity-90 ${className}`}>
-        <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#C6A477]/40 to-[#C6A477]/70"></div>
+        <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[var(--brand-accent)]/40 to-[var(--brand-accent)]/70"></div>
         
         {/* Hunter & Prehistoric Fauna Line Art SVG from Cave Murals */}
-        <div className="flex items-center space-x-2 text-[#C6A477]">
+        <div className="flex items-center space-x-2 text-[var(--brand-accent)]">
           {/* Hunter Figure */}
           <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="16" cy="6" r="3" fill="currentColor" />
@@ -27,9 +27,9 @@ export const TribalDivider: React.FC<TribalDividerProps> = ({
           </svg>
 
           {/* Campfire */}
-          <svg className="w-5 h-5 text-[#8C5138]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <svg className="w-5 h-5 text-[var(--brand-primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M7 19L17 13M7 13L17 19" strokeLinecap="round" />
-            <path d="M12 5C12 5 15 9 15 12C15 14 13.5 16 12 16C10.5 16 9 14 9 12C9 9 12 5 12 5Z" fill="#C6A477" fillOpacity="0.6" />
+            <path d="M12 5C12 5 15 9 15 12C15 14 13.5 16 12 16C10.5 16 9 14 9 12C9 9 12 5 12 5Z" fill="var(--brand-accent)" fillOpacity="0.6" />
           </svg>
 
           {/* Deer Fauna Silhouette */}
@@ -39,7 +39,7 @@ export const TribalDivider: React.FC<TribalDividerProps> = ({
           </svg>
         </div>
 
-        <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#C6A477]/40 to-[#C6A477]/70"></div>
+        <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[var(--brand-accent)]/40 to-[var(--brand-accent)]/70"></div>
       </div>
     );
   }
@@ -47,13 +47,13 @@ export const TribalDivider: React.FC<TribalDividerProps> = ({
   if (variant === 'circles') {
     return (
       <div className={`flex items-center justify-center space-x-3 my-6 opacity-85 ${className}`}>
-        <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#C6A477]/40 to-[#C6A477]/80"></div>
-        <svg className="w-7 h-7 text-[#C6A477]" viewBox="0 0 40 40" fill="none">
+        <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[var(--brand-accent)]/40 to-[var(--brand-accent)]/80"></div>
+        <svg className="w-7 h-7 text-[var(--brand-accent)]" viewBox="0 0 40 40" fill="none">
           <circle cx="20" cy="20" r="18" stroke={color} strokeWidth="1.2" strokeDasharray="3 3" />
           <circle cx="20" cy="20" r="12" stroke={color} strokeWidth="1" />
           <circle cx="20" cy="20" r="5" fill={color} />
         </svg>
-        <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#C6A477]/40 to-[#C6A477]/80"></div>
+        <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[var(--brand-accent)]/40 to-[var(--brand-accent)]/80"></div>
       </div>
     );
   }
@@ -61,20 +61,20 @@ export const TribalDivider: React.FC<TribalDividerProps> = ({
   if (variant === 'petals') {
     return (
       <div className={`flex items-center justify-center space-x-2 my-8 ${className}`}>
-        <div className="h-[1px] w-14 bg-gradient-to-r from-transparent to-[#C6A477]/60"></div>
-        <svg className="w-6 h-6 text-[#C6A477]" viewBox="0 0 24 24" fill="none">
+        <div className="h-[1px] w-14 bg-gradient-to-r from-transparent to-[var(--brand-accent)]/60"></div>
+        <svg className="w-6 h-6 text-[var(--brand-accent)]" viewBox="0 0 24 24" fill="none">
           <path d="M12 2C12 2 16 7 16 12C16 17 12 22 12 22C12 22 8 17 8 12C8 7 12 2 12 2Z" fill={color} fillOpacity="0.8" />
           <path d="M2 12C2 12 7 16 12 16C17 16 22 12 22 12C22 12 17 8 12 8C7 8 2 12 2 12Z" fill={color} fillOpacity="0.8" />
         </svg>
-        <div className="h-[1px] w-14 bg-gradient-to-l from-transparent to-[#C6A477]/60"></div>
+        <div className="h-[1px] w-14 bg-gradient-to-l from-transparent to-[var(--brand-accent)]/60"></div>
       </div>
     );
   }
 
   return (
     <div className={`flex items-center justify-center my-6 ${className}`}>
-      <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#C6A477]/30 to-[#C6A477]/60"></div>
-      <div className="mx-4 flex items-center space-x-2 text-[#C6A477]/80">
+      <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[var(--brand-accent)]/30 to-[var(--brand-accent)]/60"></div>
+      <div className="mx-4 flex items-center space-x-2 text-[var(--brand-accent)]/80">
         <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none">
           <path d="M8 0L16 8L8 16L0 8L8 0Z" fill={color} />
         </svg>
@@ -85,7 +85,7 @@ export const TribalDivider: React.FC<TribalDividerProps> = ({
           <path d="M8 0L16 8L8 16L0 8L8 0Z" fill={color} />
         </svg>
       </div>
-      <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#C6A477]/30 to-[#C6A477]/60"></div>
+      <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[var(--brand-accent)]/30 to-[var(--brand-accent)]/60"></div>
     </div>
   );
 };

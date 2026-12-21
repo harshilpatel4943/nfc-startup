@@ -72,14 +72,14 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
 
   return (
     <div className={`w-full min-h-screen font-sans flex flex-col justify-between select-none relative overflow-x-hidden pb-24 transition-colors duration-300 ${
-      isDarkMode ? 'bg-[#120F0D] text-[#EFE4CF]' : 'bg-[#F2F2F7] text-[#1C1C1E]'
+      isDarkMode ? 'bg-[var(--brand-bg)] text-[var(--brand-text)]' : 'bg-[#F2F2F7] text-[#1C1C1E]'
     }`}>
       {/* Subterranean Luxury Ambient Firelight Glow */}
       <AmbientCaveGlow isDarkMode={isDarkMode} />
 
       <main className="w-full">
         {/* 2. Top Header Storefront Photo */}
-        <div className="relative w-full h-56 sm:h-64 overflow-hidden bg-gradient-to-br from-[#533c28] via-[#241b16] to-[#120F0D]">
+        <div className="relative w-full h-56 sm:h-64 overflow-hidden bg-gradient-to-br from-[var(--brand-strong)] via-[var(--brand-surface)] to-[var(--brand-bg)]">
           {restaurantConfig.coverImageUrl && failedCover !== restaurantConfig.coverImageUrl && <img src={restaurantConfig.coverImageUrl} onError={() => setFailedCover(restaurantConfig.coverImageUrl)} alt={`${restaurantConfig.name} cover`} className="w-full h-full object-cover object-center filter brightness-[0.92] contrast-[1.1]" />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/30" />
 
@@ -111,9 +111,9 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
             {/* Round Venue Logo Avatar */}
             <motion.div 
               whileHover={{ scale: 1.05 }}
-              className="w-24 h-24 rounded-full bg-[#120F0D] p-1 shadow-2xl border-4 border-white overflow-hidden flex items-center justify-center relative group"
+              className="w-24 h-24 rounded-full bg-[var(--brand-bg)] p-1 shadow-2xl border-4 border-white overflow-hidden flex items-center justify-center relative group"
             >
-              {restaurantConfig.logoUrl && failedLogo !== restaurantConfig.logoUrl ? <img src={restaurantConfig.logoUrl} onError={() => setFailedLogo(restaurantConfig.logoUrl)} alt={`${restaurantConfig.name} logo`} className="h-full w-full rounded-full object-cover" /> : <div className="w-full h-full rounded-full bg-gradient-to-br from-[#8C5138] to-[#4A2E1D] flex items-center justify-center text-[#FFF1D1] font-bold text-center text-xs p-1 border-2 border-[#C6A477]/60 shadow-inner">
+              {restaurantConfig.logoUrl && failedLogo !== restaurantConfig.logoUrl ? <img src={restaurantConfig.logoUrl} onError={() => setFailedLogo(restaurantConfig.logoUrl)} alt={`${restaurantConfig.name} logo`} className="h-full w-full rounded-full object-cover" /> : <div className="w-full h-full rounded-full bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-strong)] flex items-center justify-center text-[var(--brand-highlight)] font-bold text-center text-xs p-1 border-2 border-[var(--brand-accent)]/60 shadow-inner">
                 <span className="font-display font-extrabold uppercase tracking-tighter leading-tight text-center">
                   {restaurantConfig.name}
                 </span>
@@ -125,10 +125,10 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
           {/* Title & Subtitle */}
           <div className="mt-3">
             <div className="flex items-center gap-2">
-              <h1 className={`text-2xl font-extrabold tracking-tight ${isDarkMode ? 'text-[#EFE4CF]' : 'text-[#1C1C1E]'}`}>
+              <h1 className={`text-2xl font-extrabold tracking-tight ${isDarkMode ? 'text-[var(--brand-text)]' : 'text-[#1C1C1E]'}`}>
                 {restaurantConfig.name}
               </h1>
-              <span className="px-2 py-0.5 rounded-full bg-[#8C5138]/15 text-[#C6A477] text-[10px] font-extrabold">{accessToken ? 'Table '+tableNumber : 'Guest preview'}</span>
+              <span className={`px-2 py-0.5 rounded-full bg-[var(--brand-primary)]/15 text-[10px] font-extrabold ${isDarkMode ? 'text-[var(--brand-accent)]' : 'text-[var(--brand-accent-light)]'}`}>{accessToken ? 'Table '+tableNumber : 'Guest preview'}</span>
             </div>
             <p className={`text-sm font-medium mt-0.5 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
               {restaurantConfig.tagline}
@@ -151,7 +151,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
               whileTap={{ scale: 0.96 }}
               onClick={onOpenReviews}
               className={`w-full p-3.5 rounded-2xl border shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex items-center justify-between text-left group transition-all ${
-                isDarkMode ? 'bg-[#1C1815] border-[#382E27] text-[#EFE4CF]' : 'bg-white border-gray-200/80 text-[#1C1C1E]'
+                isDarkMode ? 'bg-[var(--brand-raised)] border-[var(--brand-border)] text-[var(--brand-text)]' : 'bg-white border-gray-200/80 text-[#1C1C1E]'
               }`}
             >
               <div className="flex items-center space-x-3.5">
@@ -164,7 +164,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
                   </svg>
                 </div>
                 <div>
-                  <span className={`font-bold text-base block leading-snug ${isDarkMode ? 'text-[#EFE4CF]' : 'text-[#1C1C1E]'}`}>
+                  <span className={`font-bold text-base block leading-snug ${isDarkMode ? 'text-[var(--brand-text)]' : 'text-[#1C1C1E]'}`}>
                     Leave a Google Review
                   </span>
                   <span className="text-xs text-gray-400 font-medium">Rate us ★★★★★ on Google</span>
@@ -181,7 +181,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
               whileTap={{ scale: 0.96 }}
               onClick={onOpenWifi}
               className={`w-full p-3.5 rounded-2xl border shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex items-center justify-between text-left group transition-all ${
-                isDarkMode ? 'bg-[#1C1815] border-[#382E27] text-[#EFE4CF]' : 'bg-white border-gray-200/80 text-[#1C1C1E]'
+                isDarkMode ? 'bg-[var(--brand-raised)] border-[var(--brand-border)] text-[var(--brand-text)]' : 'bg-white border-gray-200/80 text-[#1C1C1E]'
               }`}
             >
               <div className="flex items-center space-x-3.5">
@@ -189,7 +189,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
                   <Wifi className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className={`font-bold text-base block leading-snug ${isDarkMode ? 'text-[#EFE4CF]' : 'text-[#1C1C1E]'}`}>
+                  <span className={`font-bold text-base block leading-snug ${isDarkMode ? 'text-[var(--brand-text)]' : 'text-[#1C1C1E]'}`}>
                     Connect to Wi-Fi
                   </span>
                   <span className="text-xs text-gray-400 font-medium">Auto-copy high-speed guest password</span>
@@ -203,7 +203,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
               whileTap={{ scale: 0.96 }}
               onClick={onOpenFeedback}
               className={`w-full p-3.5 rounded-2xl border shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex items-center justify-between text-left group transition-all ${
-                isDarkMode ? 'bg-[#1C1815] border-[#382E27] text-[#EFE4CF]' : 'bg-white border-gray-200/80 text-[#1C1C1E]'
+                isDarkMode ? 'bg-[var(--brand-raised)] border-[var(--brand-border)] text-[var(--brand-text)]' : 'bg-white border-gray-200/80 text-[#1C1C1E]'
               }`}
             >
               <div className="flex items-center space-x-3.5">
@@ -211,7 +211,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
                   <MessageSquare className="w-5 h-5 fill-[#007AFF]/20" />
                 </div>
                 <div>
-                  <span className={`font-bold text-base block leading-snug ${isDarkMode ? 'text-[#EFE4CF]' : 'text-[#1C1C1E]'}`}>
+                  <span className={`font-bold text-base block leading-snug ${isDarkMode ? 'text-[var(--brand-text)]' : 'text-[#1C1C1E]'}`}>
                     Leave Anonymous Feedback
                   </span>
                   <span className="text-xs text-gray-400 font-medium">Private 100% anonymous guest thoughts</span>
@@ -225,7 +225,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
               whileTap={{ scale: 0.96 }}
               onClick={onOpenSudoku}
               className={`w-full p-3.5 rounded-2xl border shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex items-center justify-between text-left group transition-all mobile-glass-sheen ${
-                isDarkMode ? 'bg-[#1C1815] border-[#C6A477]/40 text-[#EFE4CF]' : 'bg-white border-[#E5E5EA] text-[#1C1C1E]'
+                isDarkMode ? 'bg-[var(--brand-raised)] border-[var(--brand-accent)]/40 text-[var(--brand-text)]' : 'bg-white border-[#E5E5EA] text-[#1C1C1E]'
               }`}
             >
               <div className="flex items-center space-x-3.5">
@@ -233,7 +233,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
                   <Gamepad2 className="w-5 h-5 text-[#5856D6]" />
                 </div>
                 <div>
-                  <span className={`font-bold text-base block leading-snug ${isDarkMode ? 'text-[#EFE4CF]' : 'text-[#1C1C1E]'}`}>
+                  <span className={`font-bold text-base block leading-snug ${isDarkMode ? 'text-[var(--brand-text)]' : 'text-[#1C1C1E]'}`}>
                     Play Snake Game
                   </span>
                   <span className="text-xs text-gray-400 font-medium">Fun table arcade game while waiting</span>
@@ -250,7 +250,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
             <span className="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider flex items-center gap-1">
               <Flame className="w-3.5 h-3.5 text-[#FF2D55]" /> TODAY'S SPECIALS
             </span>
-            <button onClick={onOpenMenu} className="text-xs font-bold text-[#C6A477] hover:underline flex items-center">
+            <button onClick={onOpenMenu} className="text-xs font-bold text-[var(--brand-accent)] hover:underline flex items-center">
               Full Menu <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -262,7 +262,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
                 whileHover={{ scale: 1.02, y: -4 }}
                 onClick={onOpenMenu}
                 className={`w-44 shrink-0 rounded-2xl border p-3 shadow-md snap-start cursor-pointer flex flex-col justify-between ${
-                  isDarkMode ? 'bg-[#1C1815] border-[#382E27] text-[#EFE4CF]' : 'bg-white border-gray-200/80 text-[#1C1C1E]'
+                  isDarkMode ? 'bg-[var(--brand-raised)] border-[var(--brand-border)] text-[var(--brand-text)]' : 'bg-white border-gray-200/80 text-[#1C1C1E]'
                 }`}
               >
                 <div>
@@ -274,12 +274,12 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
                       </span>
                     )}
                   </div>
-                  <h5 className={`font-bold text-xs line-clamp-1 ${isDarkMode ? 'text-[#EFE4CF]' : 'text-[#1C1C1E]'}`}>{item.name}</h5>
+                  <h5 className={`font-bold text-xs line-clamp-1 ${isDarkMode ? 'text-[var(--brand-text)]' : 'text-[#1C1C1E]'}`}>{item.name}</h5>
                   <span className="text-[10px] text-gray-400 font-medium">{item.category}</span>
                 </div>
-                <div className={`flex items-center justify-between mt-2.5 pt-2 border-t ${isDarkMode ? 'border-[#382E27]' : 'border-gray-100'}`}>
-                  <span className={`font-extrabold text-xs ${isDarkMode ? 'text-[#C6A477]' : 'text-[#1C1C1E]'}`}>{item.price}</span>
-                  <span className="px-2.5 py-1 rounded-full bg-[#8C5138] text-white text-[10px] font-bold shadow-sm">View</span>
+                <div className={`flex items-center justify-between mt-2.5 pt-2 border-t ${isDarkMode ? 'border-[var(--brand-border)]' : 'border-gray-100'}`}>
+                  <span className={`font-extrabold text-xs ${isDarkMode ? 'text-[var(--brand-accent)]' : 'text-[#1C1C1E]'}`}>{item.price}</span>
+                  <span className="px-2.5 py-1 rounded-full bg-[var(--brand-primary)] text-white text-[10px] font-bold shadow-sm">View</span>
                 </div>
               </motion.div>
             ))}
@@ -303,8 +303,8 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
           </div>
 
           <div className="flex items-center space-x-1.5 text-xs text-gray-500 font-medium pt-2">
-            <Flame className="w-3.5 h-3.5 text-[#8C5138]" />
-            <span className={`font-extrabold tracking-tight ${isDarkMode ? 'text-[#C6A477]' : 'text-[#C6A477]'}`}>
+            <Flame className="w-3.5 h-3.5 text-[var(--brand-primary)]" />
+            <span className={`font-extrabold tracking-tight ${isDarkMode ? 'text-[var(--brand-accent)]' : 'text-[var(--brand-accent)]'}`}>
               {restaurantConfig.name}
             </span>
           </div>
@@ -327,7 +327,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowStaffDrawer(true)}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#8C5138] to-[#C6A477] text-white font-extrabold text-xs shadow-md shadow-[#8C5138]/20 flex items-center space-x-1.5"
+            className="px-4 py-2 rounded-xl bg-[var(--brand-primary)] text-white font-extrabold text-xs shadow-md shadow-[var(--brand-primary)]/20 flex items-center space-x-1.5"
           >
             <Bell className="w-4 h-4 animate-bounce" />
             <span>Call Waiter</span>
@@ -361,7 +361,7 @@ export const CandourHubPage: React.FC<CandourHubPageProps> = ({
               ) : (
                 <div>
                   <div className="flex items-center space-x-2.5 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#8C5138]/10 text-[#8C5138] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--brand-primary)]/10 text-[var(--brand-primary)] flex items-center justify-center">
                       <Bell className="w-5 h-5" />
                     </div>
                     <div>

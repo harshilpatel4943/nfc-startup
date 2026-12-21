@@ -1,6 +1,6 @@
 import { getRestaurantConfig } from '../../config/restaurantConfig';
 import React, { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { createRestaurantPortal } from '../common/RestaurantPortal';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface NFCTapLoaderOverlayProps {
@@ -46,7 +46,7 @@ export const NFCTapLoaderOverlay: React.FC<NFCTapLoaderOverlayProps> = ({ onComp
 
   if (typeof document === 'undefined') return null;
 
-  return createPortal(
+  return createRestaurantPortal(
     <div
       onClick={onComplete}
       onTouchMove={(e) => e.preventDefault()}
@@ -87,8 +87,8 @@ export const NFCTapLoaderOverlay: React.FC<NFCTapLoaderOverlayProps> = ({ onComp
               className="flex flex-col items-center justify-center text-center px-6 my-auto"
             >
               {/* Round Venue Logo Badge */}
-              <div className="w-28 h-28 rounded-full bg-[#120F0D] p-1 border-2 border-[#C6A477]/80 shadow-[0_0_50px_rgba(198,164,119,0.3)] flex items-center justify-center mb-5 shrink-0">
-                <div className="w-full h-full rounded-full bg-gradient-to-br from-[#8C5138] to-[#4A2E1D] flex items-center justify-center text-[#FFF1D1] font-bold text-center">
+              <div className="w-28 h-28 rounded-full bg-[var(--brand-bg)] p-1 border-2 border-[var(--brand-accent)]/80 shadow-[0_0_50px_rgba(var(--brand-accent-rgb),0.3)] flex items-center justify-center mb-5 shrink-0">
+                <div className="w-full h-full rounded-full bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-strong)] flex items-center justify-center text-[var(--brand-highlight)] font-bold text-center">
                   <span className="font-display font-extrabold uppercase tracking-tight text-base leading-tight">
                     {restaurant.name}
                   </span>
@@ -96,10 +96,10 @@ export const NFCTapLoaderOverlay: React.FC<NFCTapLoaderOverlayProps> = ({ onComp
               </div>
 
               {/* Title & Subtitle */}
-              <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.2em] text-[#EFE4CF] uppercase">
+              <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.2em] text-[var(--brand-text)] uppercase">
                 {restaurant.name}
               </h1>
-              <p className="text-xs font-sans tracking-[0.28em] text-[#C6A477] uppercase font-bold mt-2">
+              <p className="text-xs font-sans tracking-[0.28em] text-[var(--brand-accent)] uppercase font-bold mt-2">
                 {restaurant.tagline}
               </p>
             </motion.div>
@@ -107,6 +107,5 @@ export const NFCTapLoaderOverlay: React.FC<NFCTapLoaderOverlayProps> = ({ onComp
         </AnimatePresence>
       </div>
     </div>,
-    document.body
   );
 };

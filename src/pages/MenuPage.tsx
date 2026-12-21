@@ -192,7 +192,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#120F0D] text-[#EFE4CF] pt-16 pb-28 px-3.5 sm:px-4 select-none relative overflow-x-hidden">
+    <div className="min-h-screen bg-[var(--brand-bg)] text-[var(--brand-text)] pt-16 pb-28 px-3.5 sm:px-4 select-none relative overflow-x-hidden">
       {/* Flaming Balls & Subterranean Firelight Aura Background Effect */}
       <AmbientCaveGlow isDarkMode={true} />
 
@@ -203,24 +203,24 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={onBackToHome}
-            className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-[#191512]/90 border border-[#C6A477]/40 text-xs font-sans font-bold text-[#EFE4CF] shadow-lg hover:border-[#C6A477] transition-all"
+            className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-[var(--brand-surface)]/90 border border-[var(--brand-accent)]/40 text-xs font-sans font-bold text-[var(--brand-text)] shadow-lg hover:border-[var(--brand-accent)] transition-all"
           >
-            <ArrowLeft className="w-4 h-4 text-[#C6A477]" />
+            <ArrowLeft className="w-4 h-4 text-[var(--brand-accent)]" />
             <span>HOME</span>
           </motion.button>
 
-          <span className="text-[10px] font-sans font-extrabold tracking-[0.25em] text-[#C6A477] uppercase flex items-center gap-1">
+          <span className="text-[10px] font-sans font-extrabold tracking-[0.25em] text-[var(--brand-accent)] uppercase flex items-center gap-1">
             <Sparkles className="w-3 h-3 text-[#FF9500]" /> PARCHMENT MENU
           </span>
         </div>
 
         {/* Menu Header Title */}
         <div className="text-center mb-6">
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-wider text-[#EFE4CF] flex items-center justify-center space-x-2 drop-shadow-md">
-            <Flame className="w-6 h-6 text-[#C6A477] animate-pulse" />
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-wider text-[var(--brand-text)] flex items-center justify-center space-x-2 drop-shadow-md">
+            <Flame className="w-6 h-6 text-[var(--brand-accent)] animate-pulse" />
             <span>{menuTitle}</span>
           </h1>
-          <p className="font-serif italic text-xs text-[#FFF1D1]/80 mt-1">
+          <p className="font-serif italic text-xs text-[var(--brand-highlight)]/80 mt-1">
             {menuSubtitle}
           </p>
           <div className="w-44 mx-auto my-1.5 opacity-80">
@@ -232,18 +232,18 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
         <div className="space-y-2.5 mb-5">
           {/* Quick Search Input */}
           <div className="relative">
-            <Search className="w-4 h-4 text-[#C6A477] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--brand-accent)] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search paneer, biryani, thandai, starters..."
-              className="w-full pl-10 pr-9 py-3 rounded-2xl bg-[#191512]/90 backdrop-blur-md border border-[#C6A477]/30 text-xs text-[#EFE4CF] placeholder-[#C6A477]/50 focus:outline-none focus:border-[#C6A477] transition-all shadow-inner"
+              className="w-full pl-10 pr-9 py-3 rounded-2xl bg-[var(--brand-surface)]/90 backdrop-blur-md border border-[var(--brand-accent)]/30 text-xs text-[var(--brand-text)] placeholder-[var(--brand-accent)]/50 focus:outline-none focus:border-[var(--brand-accent)] transition-all shadow-inner"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#C6A477] p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--brand-accent)] p-1"
                 aria-label="Clear Search"
               >
                 <X className="w-4 h-4" />
@@ -252,15 +252,15 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
           </div>
 
           {/* Quick Toggle: Today's Specials Only */}
-          <div className="flex items-center justify-between bg-[#191512]/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#C6A477]/30">
+          <div className="flex items-center justify-between bg-[var(--brand-surface)]/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[var(--brand-accent)]/30">
             <div className="flex items-center space-x-2">
-              <Crown className="w-4 h-4 text-[#C6A477]" />
-              <span className="text-xs font-sans font-bold text-[#EFE4CF]">Today's Specials Only</span>
+              <Crown className="w-4 h-4 text-[var(--brand-accent)]" />
+              <span className="text-xs font-sans font-bold text-[var(--brand-text)]">Today's Specials Only</span>
             </div>
             <button
               onClick={() => setShowMaharajaOnly(!showMaharajaOnly)}
               className={`w-11 h-6 rounded-full transition-colors relative p-0.5 ${
-                showMaharajaOnly ? 'bg-gradient-to-r from-[#8C5138] to-[#C6A477]' : 'bg-[#4A2E1D]/60'
+                showMaharajaOnly ? 'bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)]' : 'bg-[var(--brand-strong)]/60'
               }`}
               aria-label="Filter today's specials"
             >
@@ -278,9 +278,9 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
             <button
               type="button"
               onClick={() => handleCategorySelect('ALL')}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#C6A477]/35 bg-[#191512]/90 px-3.5 text-xs font-bold text-[#FFF1D1] transition hover:border-[#C6A477]"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--brand-accent)]/35 bg-[var(--brand-surface)]/90 px-3.5 text-xs font-bold text-[var(--brand-highlight)] transition hover:border-[var(--brand-accent)]"
             >
-              <ArrowLeft className="h-4 w-4 text-[#C6A477]" /> All categories
+              <ArrowLeft className="h-4 w-4 text-[var(--brand-accent)]" /> All categories
             </button>
           </div>
         )}
@@ -288,8 +288,8 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
         {categoryLanding && !isLoading && !loadError && (
           <section aria-label="Menu categories" className="mb-6">
             <div className="mb-3 px-1">
-              <h2 className="font-display text-lg font-bold tracking-wide text-[#FFF1D1]">Explore by category</h2>
-              <p className="mt-1 text-xs text-[#EFE4CF]/60">Choose a section to see its dishes and ingredients.</p>
+              <h2 className="font-display text-lg font-bold tracking-wide text-[var(--brand-highlight)]">Explore by category</h2>
+              <p className="mt-1 text-xs text-[var(--brand-text)]/60">Choose a section to see its dishes and ingredients.</p>
             </div>
             <div className="grid grid-cols-2 gap-3">
               {menuCategories.map((category, index) => {
@@ -303,15 +303,15 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
                     transition={{ delay: index * 0.045 }}
                     onClick={() => handleCategorySelect(category.id)}
                     aria-label={`${category.name}, ${count} dishes`}
-                    className="group relative isolate flex min-h-36 items-end overflow-hidden rounded-2xl border border-[#C6A477]/35 text-left shadow-lg transition hover:-translate-y-0.5 hover:border-[#C6A477]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A477] sm:min-h-44"
+                    className="group relative isolate flex min-h-36 items-end overflow-hidden rounded-2xl border border-[var(--brand-accent)]/35 text-left shadow-lg transition hover:-translate-y-0.5 hover:border-[var(--brand-accent)]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] sm:min-h-44"
                   >
                     {category.imageUrl && <img src={category.imageUrl} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
-                    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#120F0D] via-[#120F0D]/35 to-black/5" />
+                    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--brand-bg)] via-[var(--brand-bg)]/35 to-black/5" />
                     <div className="w-full p-3 sm:p-4">
-                      <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#E7C58D]">{count} {count === 1 ? 'dish' : 'dishes'}</span>
+                      <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--brand-accent)]">{count} {count === 1 ? 'dish' : 'dishes'}</span>
                       <div className="mt-1 flex items-end justify-between gap-1">
                         <h3 className="font-display text-sm font-extrabold leading-tight text-white sm:text-base">{category.name}</h3>
-                        <ChevronRight className="mb-0.5 h-4 w-4 shrink-0 text-[#E7C58D] transition group-hover:translate-x-1" />
+                        <ChevronRight className="mb-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)] transition group-hover:translate-x-1" />
                       </div>
                       <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-white/75">{category.subtitle}</p>
                     </div>
@@ -323,22 +323,22 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
         )}
 
         {!categoryLanding && activeCategory && (
-          <div className="mb-4 rounded-2xl border border-[#C6A477]/25 bg-[#191512]/75 px-4 py-3">
+          <div className="mb-4 rounded-2xl border border-[var(--brand-accent)]/25 bg-[var(--brand-surface)]/75 px-4 py-3">
             <div className="flex items-baseline gap-2">
-              <h2 className="font-display text-xl font-bold text-[#FFF1D1]">{activeCategory.name}</h2>
+              <h2 className="font-display text-xl font-bold text-[var(--brand-highlight)]">{activeCategory.name}</h2>
             </div>
-            <p className="mt-0.5 text-xs text-[#EFE4CF]/65">{activeCategory.subtitle}</p>
+            <p className="mt-0.5 text-xs text-[var(--brand-text)]/65">{activeCategory.subtitle}</p>
           </div>
         )}
 
         {/* Results Counter */}
-        {!categoryLanding && <div className="flex items-center justify-between text-[11px] font-sans text-[#C6A477] mb-3 px-1">
+        {!categoryLanding && <div className="flex items-center justify-between text-[11px] font-sans text-[var(--brand-accent)] mb-3 px-1">
           <span aria-live="polite">
             {isLoading ? 'Loading menu…' : loadError ? 'Menu unavailable' : `${filteredItems.length} dishes available`}
           </span>
           {showMaharajaOnly && (
-            <span className="text-[#FFF1D1] font-semibold flex items-center space-x-1">
-              <Crown className="w-3.5 h-3.5 text-[#C6A477]" />
+            <span className="text-[var(--brand-highlight)] font-semibold flex items-center space-x-1">
+              <Crown className="w-3.5 h-3.5 text-[var(--brand-accent)]" />
               <span>Today's Specials</span>
             </span>
           )}
@@ -346,27 +346,27 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
 
         {/* Main List of Dishes */}
         {categoryLanding && !isLoading && !loadError ? null : isLoading ? (
-          <div className="text-center py-12 bg-[#191512]/90 backdrop-blur-md rounded-3xl border border-[#C6A477]/30 p-6 shadow-xl" role="status">
-            <Utensils className="w-10 h-10 text-[#C6A477]/70 mx-auto mb-2 animate-pulse" />
-            <p className="text-sm font-serif text-[#EFE4CF]/80">Loading the restaurant menu…</p>
+          <div className="text-center py-12 bg-[var(--brand-surface)]/90 backdrop-blur-md rounded-3xl border border-[var(--brand-accent)]/30 p-6 shadow-xl" role="status">
+            <Utensils className="w-10 h-10 text-[var(--brand-accent)]/70 mx-auto mb-2 animate-pulse" />
+            <p className="text-sm font-serif text-[var(--brand-text)]/80">Loading the restaurant menu…</p>
           </div>
         ) : loadError ? (
-          <div className="text-center py-10 bg-[#191512]/90 backdrop-blur-md rounded-3xl border border-[#C6A477]/30 p-6 shadow-xl" role="alert">
-            <Utensils className="w-10 h-10 text-[#C6A477]/50 mx-auto mb-2" />
-            <h3 className="font-serif text-lg font-bold text-[#FFF1D1]">Menu could not load</h3>
-            <p className="text-xs font-sans text-[#EFE4CF]/65 mt-2">{loadError}</p>
+          <div className="text-center py-10 bg-[var(--brand-surface)]/90 backdrop-blur-md rounded-3xl border border-[var(--brand-accent)]/30 p-6 shadow-xl" role="alert">
+            <Utensils className="w-10 h-10 text-[var(--brand-accent)]/50 mx-auto mb-2" />
+            <h3 className="font-serif text-lg font-bold text-[var(--brand-highlight)]">Menu could not load</h3>
+            <p className="text-xs font-sans text-[var(--brand-text)]/65 mt-2">{loadError}</p>
             <button
               onClick={() => setReloadKey((key) => key + 1)}
-              className="mt-4 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#8C5138] to-[#C6A477] text-white font-sans font-extrabold text-xs uppercase shadow-md active:scale-95"
+              className="mt-4 px-5 py-2.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-sans font-extrabold text-xs uppercase shadow-md active:scale-95"
             >
               TRY AGAIN
             </button>
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="text-center py-12 bg-[#191512]/90 backdrop-blur-md rounded-3xl border border-[#C6A477]/30 p-6 shadow-xl">
-            <Utensils className="w-10 h-10 text-[#C6A477]/50 mx-auto mb-2" />
-            <h3 className="font-serif text-lg font-bold text-[#FFF1D1]">No Dishes Found</h3>
-            <p className="text-xs font-sans text-[#EFE4CF]/60 mt-1 max-w-xs mx-auto">
+          <div className="text-center py-12 bg-[var(--brand-surface)]/90 backdrop-blur-md rounded-3xl border border-[var(--brand-accent)]/30 p-6 shadow-xl">
+            <Utensils className="w-10 h-10 text-[var(--brand-accent)]/50 mx-auto mb-2" />
+            <h3 className="font-serif text-lg font-bold text-[var(--brand-highlight)]">No Dishes Found</h3>
+            <p className="text-xs font-sans text-[var(--brand-text)]/60 mt-1 max-w-xs mx-auto">
               We couldn't find any dishes matching "{searchQuery}".
             </p>
             <button
@@ -375,7 +375,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
                 setSelectedCategory('ALL');
                 setShowMaharajaOnly(false);
               }}
-              className="mt-4 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#8C5138] to-[#C6A477] text-white font-sans font-extrabold text-xs uppercase shadow-md active:scale-95"
+              className="mt-4 px-5 py-2.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-sans font-extrabold text-xs uppercase shadow-md active:scale-95"
             >
               RESET FILTERS
             </button>
@@ -393,8 +393,8 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onBackToHome }) => {
         )}
 
         {/* Bottom Menu Footer Note */}
-        <div className="text-center mt-10 py-6 border-t border-[#C6A477]/30">
-          {menuFooterNote && <p className="font-serif italic text-xs text-[#C6A477]/90">{menuFooterNote}</p>}
+        <div className="text-center mt-10 py-6 border-t border-[var(--brand-accent)]/30">
+          {menuFooterNote && <p className="font-serif italic text-xs text-[var(--brand-accent)]/90">{menuFooterNote}</p>}
           <div className="w-24 mx-auto my-2 opacity-60">
             <TribalDivider variant="minimal" />
           </div>

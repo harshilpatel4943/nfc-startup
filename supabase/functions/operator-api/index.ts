@@ -1,6 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.117.3';
 
-const allowedOrigins = new Set(['http://localhost:5173', 'http://127.0.0.1:5173', ...(Deno.env.get('OPERATOR_ORIGINS') ?? '').split(',').filter(Boolean)]);
+const allowedOrigins = new Set(['http://localhost:5173', 'http://127.0.0.1:5173', 'https://trianox-nfc.vercel.app', ...(Deno.env.get('OPERATOR_ORIGINS') ?? '').split(',').filter(Boolean)]);
 const guestOrigins = new Set(['http://localhost:5174', 'http://127.0.0.1:5174', 'https://nfc-startup-snowy.vercel.app', ...(Deno.env.get('RESTAURANT_ORIGINS') ?? '').split(',').filter(Boolean)]);
 const options = { auth: { persistSession: false, autoRefreshToken: false } };
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, options);

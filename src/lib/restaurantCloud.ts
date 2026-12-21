@@ -1,5 +1,6 @@
 import { createDefaultSetup, type RestaurantSetup, type GuestFeedback, type GuestRequest } from '../data/restaurantSetup';
 import type { RestaurantConfig } from '../config/restaurantConfig';
+import { normalizeRestaurantTheme } from '../config/restaurantTheme';
 import { supabase } from './supabase';
 
 export const restaurantSlug = import.meta.env.VITE_RESTAURANT_SLUG || 'the-cave';
@@ -149,6 +150,7 @@ export async function loadPublicRestaurantConfig(slug = getPageRestaurantSlug())
 
 function restaurantToConfig(data: Record<string, any>): RestaurantConfig {
   return {
+    theme: normalizeRestaurantTheme(data.theme),
     name: data.name,
     tagline: data.tagline ?? '',
     descriptor: data.descriptor ?? '',
@@ -222,7 +224,7 @@ export async function loadCloudAdminSetup(base: RestaurantSetup): Promise<{ setu
       return { ...item, portionLabel: item.portionLabel ?? publishedItem?.portionLabel, tasteNote: item.tasteNote ?? publishedItem?.tasteNote };
     }) : publishedSetup.menuItems,
     services: normalizeServices(draft.services, publishedSetup.services),
-    restaurant: { ...publishedSetup.restaurant, ...(draft.restaurant ?? {}) },
+    restaurant: { ...publishedSetup.restaurant, ...(draft.restaurant ?? {}), theme: normalizeRestaurantTheme(draft.restaurant?.theme ?? publishedSetup.restaurant.theme) },
   } : publishedSetup;
   return { setup, publishedSetup };
 }

@@ -1,5 +1,5 @@
 ﻿import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { createPortal } from 'react-dom';
+import { createRestaurantPortal } from '../common/RestaurantPortal';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Pause, Play, X } from 'lucide-react';
 
@@ -334,22 +334,22 @@ export const SnakeModal: React.FC<SnakeModalProps> = ({ isOpen, onClose }) => {
 
   if (typeof document === 'undefined') return null;
 
-  return createPortal(
+  return createRestaurantPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="snake-modal fixed inset-0 z-[9999] h-[100dvh] w-full bg-[#120F0D] text-[#EFE4CF] flex flex-col justify-between p-3.5 sm:p-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] overflow-hidden select-none"
+          className="snake-modal fixed inset-0 z-[9999] h-[100dvh] w-full bg-[var(--brand-bg)] text-[var(--brand-text)] flex flex-col justify-between p-3.5 sm:p-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] overflow-hidden select-none"
         >
           {/* Header */}
-          <div className="w-full max-w-md mx-auto flex items-center justify-between py-1.5 border-b border-[#C6A477]/20 shrink-0">
+          <div className="w-full max-w-md mx-auto flex items-center justify-between py-1.5 border-b border-[var(--brand-accent)]/20 shrink-0">
             <button
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#191512] border border-[#C6A477]/40 text-[10px] font-bold uppercase tracking-wide text-[#EFE4CF] active:scale-95 transition-all"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--brand-surface)] border border-[var(--brand-accent)]/40 text-[10px] font-bold uppercase tracking-wide text-[var(--brand-text)] active:scale-95 transition-all"
             >
-              <ArrowLeft className="h-4 w-4 text-[#C6A477]" />
+              <ArrowLeft className="h-4 w-4 text-[var(--brand-accent)]" />
               <span>Back to home</span>
             </button>
 
@@ -357,7 +357,7 @@ export const SnakeModal: React.FC<SnakeModalProps> = ({ isOpen, onClose }) => {
               {isPlaying && !isGameOver && (
                 <button
                   onClick={togglePause}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#C6A477]/40 bg-[#8C5138]/40 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#C6A477] active:scale-95"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--brand-accent)]/40 bg-[var(--brand-primary)]/40 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[var(--brand-accent)] active:scale-95"
                 >
                   {isPaused ? (
                     <Play className="h-3.5 w-3.5 fill-current" />
@@ -399,11 +399,11 @@ export const SnakeModal: React.FC<SnakeModalProps> = ({ isOpen, onClose }) => {
                       <h4 className="text-xl font-extrabold text-white">Game Over!</h4>
                       <p className="mt-1 text-xs text-gray-400">
                         Final score:{' '}
-                        <span className="text-[#C6A477] font-bold">{score}</span>
+                        <span className="text-[var(--brand-accent)] font-bold">{score}</span>
                       </p>
                       <button
                         onClick={resetGame}
-                        className="mt-4 rounded-full bg-gradient-to-r from-[#8C5138] to-[#C6A477] px-6 py-2.5 text-[10px] font-extrabold uppercase tracking-wide text-white active:scale-95"
+                        className="mt-4 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] px-6 py-2.5 text-[10px] font-extrabold uppercase tracking-wide text-white active:scale-95"
                       >
                         Play again
                       </button>
@@ -417,7 +417,7 @@ export const SnakeModal: React.FC<SnakeModalProps> = ({ isOpen, onClose }) => {
                       <h4 className="text-xl font-extrabold text-white">Paused</h4>
                       <button
                         onClick={togglePause}
-                        className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8C5138] to-[#C6A477] px-5 py-2 text-[10px] font-extrabold uppercase tracking-wide text-white active:scale-95"
+                        className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] px-5 py-2 text-[10px] font-extrabold uppercase tracking-wide text-white active:scale-95"
                       >
                         <Play className="h-4 w-4 fill-current" /> Resume
                       </button>
@@ -432,7 +432,7 @@ export const SnakeModal: React.FC<SnakeModalProps> = ({ isOpen, onClose }) => {
                       <p className="mt-1 text-xs text-gray-400">Swipe to move</p>
                       <button
                         onClick={resetGame}
-                        className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8C5138] to-[#C6A477] px-5 py-2 text-[10px] font-extrabold uppercase tracking-wide text-white active:scale-95"
+                        className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] px-5 py-2 text-[10px] font-extrabold uppercase tracking-wide text-white active:scale-95"
                       >
                         <Play className="h-4 w-4 fill-current" /> Start
                       </button>
@@ -447,7 +447,7 @@ export const SnakeModal: React.FC<SnakeModalProps> = ({ isOpen, onClose }) => {
           <div className="mx-auto w-full max-w-md pt-2">
             <button
               onClick={onClose}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8C5138] to-[#C6A477] py-2.5 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-lg active:scale-[0.98]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] py-2.5 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-lg active:scale-[0.98]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Exit game to main menu</span>
@@ -455,7 +455,6 @@ export const SnakeModal: React.FC<SnakeModalProps> = ({ isOpen, onClose }) => {
           </div>
         </motion.div>
       )}
-    </AnimatePresence>,
-    document.body
+    </AnimatePresence>
   );
 };

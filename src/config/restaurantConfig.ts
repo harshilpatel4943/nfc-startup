@@ -1,4 +1,7 @@
+import { DEFAULT_THEME, type RestaurantTheme } from './restaurantTheme';
+
 export interface RestaurantConfig {
+  theme: RestaurantTheme;
   name: string;
   tagline: string;
   descriptor: string;
@@ -37,6 +40,7 @@ export function getRestaurantConfig(): RestaurantConfig {
 }
 
 export const restaurantConfig: RestaurantConfig = {
+  theme: { ...DEFAULT_THEME },
   name: "",
   tagline: "",
   descriptor: "",

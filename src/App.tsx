@@ -15,6 +15,7 @@ import { createDefaultSetup } from './data/restaurantSetup';
 import type { ManagedMenuItem } from './data/restaurantSetup';
 import { getPageRestaurantSlug, getRestaurantId, isPublicTableActive, loadPublicPopularItems, loadPublicRestaurantConfig, loadPublicServices } from './lib/restaurantCloud';
 import { supabase } from './lib/supabase';
+import { restaurantThemeStyle } from './config/restaurantTheme';
 
 const AdminApp = lazy(() => import('./features/admin/AdminApp').then((module) => ({ default: module.AdminApp })));
 
@@ -132,8 +133,8 @@ function CustomerExperience() {
   if (!cloudReady) return <main className="flex min-h-screen items-center justify-center bg-[#10130f] text-white"><p role="status">Loading restaurant…</p></main>;
   if (cloudError) return <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#10130f] p-6 text-center text-white"><h1 className="text-xl">Restaurant unavailable</h1><p role="alert">{cloudError}</p><button className="rounded-lg border p-3" onClick={() => window.location.reload()}>Retry</button></main>;
   return (
-    <div className={`min-h-screen font-sans antialiased flex flex-col items-center justify-start transition-colors duration-300 ${
-      isDarkMode ? 'bg-[#0A0807] text-[#EFE4CF]' : 'bg-[#E5E5EA] text-[#1C1C1E]'
+    <div style={restaurantThemeStyle(restaurantConfig.theme)} data-guest-mode={isDarkMode ? 'dark' : 'light'} className={`guest-theme min-h-screen font-sans antialiased flex flex-col items-center justify-start transition-colors duration-300 ${
+      isDarkMode ? 'bg-[var(--brand-deep)] text-[var(--brand-text)]' : 'bg-[#E5E5EA] text-[#1C1C1E]'
     }`}>
       {/* NFC Tap Multi-Phase Animated Welcome & Preloader Overlay */}
       {showLoaderOverlay && (
@@ -142,14 +143,14 @@ function CustomerExperience() {
 
       {/* Mobile Shell Frame */}
       <div className={`w-full max-w-md min-h-screen relative flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.4)] overflow-x-hidden transition-colors duration-300 ${
-        isDarkMode ? 'bg-[#120F0D] border-x border-[#382E27]/40' : 'bg-[#ECECEE]'
+        isDarkMode ? 'bg-[var(--brand-bg)] border-x border-[var(--brand-border)]/40' : 'bg-[#ECECEE]'
       }`}>
         {/* Dynamic Route View */}
         <main className="flex-1 w-full">
           {tableIsActive === null ? (
-            <div className="flex min-h-[50vh] items-center justify-center px-6 text-sm text-[#C6A477]" role="status">Checking table link…</div>
+            <div className="flex min-h-[50vh] items-center justify-center px-6 text-sm text-[var(--brand-accent)]" role="status">Checking table link…</div>
           ) : !tableIsActive ? (
-            <section className="flex min-h-[70vh] flex-col items-center justify-center px-8 text-center"><div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#C6A477]/50 text-2xl text-[#C6A477]">!</div><h1 className="font-display text-2xl font-bold">Table {tableNumber} is offline</h1><p className="mt-2 max-w-xs text-sm leading-relaxed text-[#B7AA98]">This QR or NFC link is currently paused. Please ask the restaurant team for help.</p></section>
+            <section className="flex min-h-[70vh] flex-col items-center justify-center px-8 text-center"><div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--brand-accent)]/50 text-2xl text-[var(--brand-accent)]">!</div><h1 className="font-display text-2xl font-bold">Table {tableNumber} is offline</h1><p className="mt-2 max-w-xs text-sm leading-relaxed text-[#B7AA98]">This QR or NFC link is currently paused. Please ask the restaurant team for help.</p></section>
           ) : currentTab === 'menu' && menuIsEnabled ? (
             /* Digital Menu Page */
             <MenuPage onBackToHome={() => handleTabChange('home')} />
